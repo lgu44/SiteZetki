@@ -1,5 +1,6 @@
+# Le site est ouvert à tous les robots : moteurs de recherche (Google, Bing…)
+# et robots des assistants IA (OAI-SearchBot, GPTBot, Claude-SearchBot, ClaudeBot, PerplexityBot…).
 User-agent: *
 Allow: /
-Disallow: /kit/
 
 Sitemap: https://zetki.fr/sitemap.xml

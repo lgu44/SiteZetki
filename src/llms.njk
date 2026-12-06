@@ -1,0 +1,37 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+{%- set prochains = concerts | aVenir -%}
+{%- set passes = concerts | dejaJoue(lieux) -%}
+# ZETKI
+
+> ZETKI est un quatuor rock de Nantes (France), né à l’automne 2019. {{ site.accroche_carte | safe }}
+
+- Line-up : {% for m in site.lineup %}{{ m.nom }} ({{ m.role | lower }}){% if not loop.last %}, {% endif %}{% endfor %}
+- Influences : rock FM des années 90, rock indépendant et alternatif, pop rock anglaise ; dans l’esprit de Feu! Chatterton, Bashung, Thiéfaine
+- Premier EP en 2021, enregistré au studio Batiskaf ; 16 titres ; premiers concerts en 2024
+- Label : {{ site.label.nom }}
+- Photos : {{ site.credit_photo }}
+
+## Liens officiels
+
+- [Site officiel]({{ site.url }}/)
+- [Kit presse (PDF)]({{ site.url }}/kit-presse-zetki.pdf)
+{% for p in site.plateformes %}- [{{ p.nom }}]({{ p.url }})
+{% endfor %}{% for u in site.autres_profils %}- [Liens du groupe]({{ u }})
+{% endfor %}
+## Clips
+
+{% for c in site.clips %}- [{{ c.titre | safe }}](https://www.youtube.com/watch?v={{ c.youtube }})
+{% endfor %}
+## Concerts
+
+{% if prochains.length %}{% for c in prochains %}- {{ c.date }} : {{ c.salle | safe }}{% if c.ville %}, {{ c.ville | safe }}{% endif %}
+{% endfor %}{% else %}- Prochaines dates annoncées sur {{ site.url }}/#scene
+{% endif %}- Déjà joué : {% for l in passes %}{{ l.salle | safe }}{% if not loop.last %} ; {% endif %}{% endfor %}
+
+## Contact
+
+- {{ site.contact.libelle }} : {{ site.contact.nom }}, {{ site.contact.email }}
+- Label : {{ site.label.nom }}, {{ site.label.email }}
