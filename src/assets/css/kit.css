@@ -1,0 +1,97 @@
+/* ZETKI — mise en page du kit presse (A4), imprimé en PDF au moment de la publication */
+
+@font-face { font-family: "Jost"; src: url("/assets/fonts/jost-var.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Instrument Serif"; src: url("/assets/fonts/instrument-serif.woff2") format("woff2"); font-style: normal; }
+@font-face { font-family: "Instrument Serif"; src: url("/assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; }
+
+@page { size: A4; margin: 0; }
+:root {
+  --noir: #0f0f0d; --surface: #181815; --texte: #ece9e1; --texte-2: #c9c5ba; --discret: #a9a59a;
+  --ligne: #34332e; --olive: #a29918;
+  --sans: "Jost", Futura, sans-serif; --serif: "Instrument Serif", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #555; }
+body { font-family: var(--sans); font-weight: 300; font-size: 10.5pt; line-height: 1.55; color: var(--texte);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+
+.page { width: 210mm; height: 297mm; overflow: hidden; position: relative; background: var(--noir);
+  margin: 0 auto 10mm; break-after: page; display: flex; flex-direction: column; }
+.page:last-child { break-after: auto; }
+@media print { html, body { background: var(--noir); } .page { margin: 0; } }
+
+.label { font-weight: 500; font-size: 7.5pt; letter-spacing: 0.3em; text-transform: uppercase; color: var(--discret); }
+.label--olive { color: var(--olive); }
+.titre { font-family: var(--serif); font-weight: 400; font-size: 34pt; line-height: 1; }
+.titre em { font-style: italic; color: var(--olive); }
+.contenu { padding: 14mm 16mm; flex: 1; display: flex; flex-direction: column; }
+.pied-page { padding: 0 16mm 10mm; display: flex; justify-content: space-between; align-items: center;
+  font-weight: 500; font-size: 7pt; letter-spacing: 0.25em; text-transform: uppercase; color: var(--discret); }
+.pied-page b { color: var(--texte); font-weight: 500; }
+
+/* Page 1 — couverture */
+.couv__photo { position: relative; height: 178mm; overflow: hidden; }
+.couv__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; }
+.couv__photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(15,15,13,0.25) 0%, rgba(15,15,13,0) 35%, rgba(15,15,13,0.6) 75%, var(--noir) 100%); }
+.couv__kit { position: absolute; top: 12mm; left: 16mm; z-index: 2; color: var(--texte); }
+.couv__bas { flex: 1; display: flex; gap: 12mm; padding: 0 16mm 14mm; margin-top: -42mm; position: relative; z-index: 2; align-items: flex-end; }
+.couv__logo { height: 92mm; width: auto; flex: none; }
+.couv__texte { display: flex; flex-direction: column; gap: 5mm; padding-bottom: 2mm; }
+.couv__slogan { font-family: var(--serif); font-style: italic; font-size: 30pt; line-height: 1.05; }
+.couv__accroche { font-size: 11pt; line-height: 1.55; color: var(--texte-2); }
+.bandeau { background: var(--olive); color: var(--noir); padding: 3.2mm 16mm; display: flex; justify-content: space-between;
+  font-family: var(--serif); font-style: italic; font-size: 14pt; white-space: nowrap; }
+
+/* Page 2 — l'univers */
+.univers { display: grid; grid-template-columns: 1fr 64mm; gap: 12mm; align-items: end; margin-top: 8mm; margin-bottom: 8mm; }
+.univers__intro { font-size: 14pt; line-height: 1.55; }
+.univers__question { font-family: var(--serif); font-style: italic; font-size: 44pt; line-height: 1; color: var(--olive); margin-bottom: 4mm; }
+.poeme { font-family: var(--serif); font-size: 15.5pt; line-height: 1.4; }
+.poeme li { padding: 4.2mm 0; border-top: 0.3mm solid var(--ligne); }
+.poeme li:last-child { border-bottom: 0.3mm solid var(--ligne); }
+.univers__signature { margin-top: 5mm; font-weight: 200; font-size: 16pt; letter-spacing: 0.5em; }
+.univers__photo img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.citation { margin-top: auto; padding: 8mm 0; border-top: 0.3mm solid var(--ligne); border-bottom: 0.3mm solid var(--ligne);
+  font-family: var(--serif); font-style: italic; font-size: 20pt; line-height: 1.25; text-align: center; }
+
+/* Page 3 — le groupe */
+.groupe__photo { height: 92mm; overflow: hidden; }
+.groupe__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.groupe { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 7mm; }
+.bio { display: flex; flex-direction: column; gap: 3.5mm; color: var(--texte-2); font-size: 10pt; }
+.bio p:first-child { color: var(--texte); }
+.lettrine { float: left; font-family: var(--serif); font-size: 40pt; line-height: 0.8; padding: 1.5mm 2mm 0 0; color: var(--olive); }
+.lineup li { display: flex; justify-content: space-between; align-items: baseline; padding: 3.6mm 0; border-top: 0.3mm solid var(--ligne); }
+.lineup li:last-child { border-bottom: 0.3mm solid var(--ligne); }
+.lineup__nom { font-weight: 200; font-size: 22pt; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; }
+.reperes { margin-top: 7mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+.reperes li { border-top: 0.3mm solid var(--ligne); padding-top: 3mm; font-size: 8.5pt; color: var(--texte-2); line-height: 1.4; }
+.reperes b { display: block; font-weight: 200; font-size: 18pt; color: var(--texte); margin-bottom: 1mm; letter-spacing: 0.04em; }
+
+/* Page 4 — écouter, voir, scène, contact */
+.ecouter { display: grid; grid-template-columns: 52mm 1fr; gap: 9mm; align-items: center; margin-top: 6mm; }
+.qr { background: #fff; padding: 3mm; width: 52mm; height: 52mm; }
+.qr svg { width: 100%; height: 100%; display: block; }
+.ecouter__appel { font-family: var(--serif); font-style: italic; font-size: 24pt; line-height: 1.1; margin-bottom: 4mm; }
+.plateformes { display: grid; grid-template-columns: 1fr 1fr; border-top: 0.3mm solid var(--ligne); border-left: 0.3mm solid var(--ligne); }
+.plateformes a { padding: 3mm 4mm; border-right: 0.3mm solid var(--ligne); border-bottom: 0.3mm solid var(--ligne);
+  font-weight: 300; font-size: 12pt; letter-spacing: 0.1em; text-transform: uppercase; display: flex; justify-content: space-between; }
+.clips { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; margin-top: 8mm; }
+.clip img { width: 100%; aspect-ratio: 1.92 / 1; object-fit: cover; filter: grayscale(1) contrast(1.2) brightness(0.92); }
+.clip__titre { margin-top: 2.5mm; font-weight: 300; font-size: 13pt; letter-spacing: 0.06em; text-transform: uppercase; }
+.clip__lien { font-size: 8.5pt; color: var(--olive); letter-spacing: 0.04em; }
+.scene { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 8mm; }
+.dates li, .deja li { padding: 2mm 0; border-top: 0.3mm solid var(--ligne); font-size: 10pt; }
+.dates li:last-child, .deja li:last-child { border-bottom: 0.3mm solid var(--ligne); }
+.dates time { color: var(--olive); margin-right: 3mm; }
+.deja li { font-weight: 200; font-size: 12pt; letter-spacing: 0.04em; text-transform: uppercase; }
+.contact { margin-top: auto; background: var(--olive); color: var(--noir); padding: 7mm 16mm; display: grid; grid-template-columns: 1.1fr 1fr 0.8fr; gap: 8mm; align-items: end; }
+.contact .label { color: var(--noir); }
+.contact__nom { font-weight: 400; font-size: 15pt; line-height: 1.1; margin: 1.5mm 0 1mm; }
+.contact p, .contact a { font-size: 10pt; font-weight: 500; }
+.contact .contact__site { font-family: var(--serif); font-style: italic; font-size: 24pt; line-height: 1; text-align: right; }
+.contact__label img { height: 11mm; width: auto; margin-top: 2mm; }
