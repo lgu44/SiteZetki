@@ -13,15 +13,15 @@ permalink: /
   "name": "ZETKI",
   "url": {{ site.url | json | safe }},
   "image": {{ (site.url + "/assets/img/og-zetki.jpg") | json | safe }},
-  "description": {{ site.description | json | safe }},
+  "description": {{ textes.page.description | json | safe }},
   "genre": "Rock",
   "foundingDate": "2019",
   "foundingLocation": { "@type": "Place", "name": "Nantes" },
   "location": { "@type": "Place", "name": "Nantes", "address": { "@type": "PostalAddress", "addressLocality": "Nantes", "addressCountry": "FR" } },
   "logo": {{ (site.url + "/assets/img/favicon-512.png") | json | safe }},
-  "recordLabel": { "@type": "Organization", "name": {{ site.label.nom | json | safe }}{% if site.label.url %}, "url": {{ site.label.url | json | safe }}{% endif %} },
-  "member": [{% for m in site.lineup %}{ "@type": "OrganizationRole", "member": { "@type": "Person", "name": {{ m.nom | json | safe }} }, "roleName": {{ m.role | json | safe }} }{% if not loop.last %},{% endif %}{% endfor %}],
-  "sameAs": [{% for p in site.plateformes %}{{ p.url | json | safe }},{% endfor %}{% for u in site.autres_profils %}{{ u | json | safe }}{% if not loop.last %},{% endif %}{% endfor %}]{% if prochains.length %},
+  "recordLabel": { "@type": "Organization", "name": {{ textes.contact.label.nom | json | safe }}{% if textes.contact.label.site %}, "url": {{ textes.contact.label.site | json | safe }}{% endif %} },
+  "member": [{% for m in textes.lineup.membres %}{ "@type": "OrganizationRole", "member": { "@type": "Person", "name": {{ m.nom | json | safe }} }, "roleName": {{ m.role | json | safe }} }{% if not loop.last %},{% endif %}{% endfor %}],
+  "sameAs": [{% for p in textes.ecouter.plateformes %}{{ p.url | json | safe }},{% endfor %}{% for u in site.autres_profils %}{{ u | json | safe }}{% if not loop.last %},{% endif %}{% endfor %}]{% if prochains.length %},
   "event": [{% for c in prochains %}{
     "@type": "MusicEvent",
     "name": {{ ("ZETKI — " + c.salle) | json | safe }},
@@ -45,26 +45,26 @@ permalink: /
 <!-- ÉCRAN 1 — OUVERTURE -->
 <section class="ecran hero" aria-label="ZETKI">
   <img class="ecran__flou" src="/assets/img/hero-1000.jpg" alt="" aria-hidden="true" width="1000" height="1000">
-  <img class="hero__photo" src="/assets/img/hero-2000.jpg" srcset="/assets/img/hero-1000.jpg 1000w, /assets/img/hero-2000.jpg 2000w" sizes="100vw" width="2000" height="2000" alt="Les quatre membres de ZETKI sous la coque d’un navire en cale sèche, une hélice à leur gauche" fetchpriority="high">
+  <img class="hero__photo" src="/assets/img/hero-2000.jpg" srcset="/assets/img/hero-1000.jpg 1000w, /assets/img/hero-2000.jpg 2000w" sizes="100vw" width="2000" height="2000" alt="{{ textes.photos.ouverture }}" fetchpriority="high">
   <svg class="hero__grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grain)"></rect></svg>
   <div class="hero__contenu">
     <div class="hero__bloc">
       <h1><img class="hero__logo" src="/assets/img/logo-zetki-clair.png" alt="ZETKI" width="970" height="1097"></h1>
       <div class="hero__texte">
-        <p class="label label--olive">Quatuor rock · Nantes</p>
-        <p class="hero__slogan">Entre ombres et lumières</p>
-        <p class="hero__accroche">{{ site.accroche }}</p>
+        <p class="label label--olive">{{ textes.ouverture.intitule | typo }}</p>
+        <p class="hero__slogan">{{ textes.ouverture.slogan | typo }}</p>
+        <p class="hero__accroche">{{ textes.ouverture.accroche | typo }}</p>
         <div class="hero__actions">
-          <a class="btn btn--olive" href="#ecouter"><svg aria-hidden="true" width="12" height="14" viewBox="0 0 14 16"><path d="M1 1l12 7-12 7z" fill="currentColor"/></svg>Écouter ZETKI</a>
-          <a class="btn btn--ligne" href="#chansons">Voir les clips</a>
+          <a class="btn btn--olive" href="#ecouter"><svg aria-hidden="true" width="12" height="14" viewBox="0 0 14 16"><path d="M1 1l12 7-12 7z" fill="currentColor"/></svg>{{ textes.ouverture.bouton_ecouter | typo }}</a>
+          <a class="btn btn--ligne" href="#chansons">{{ textes.ouverture.bouton_clips | typo }}</a>
         </div>
       </div>
     </div>
-    <p class="hero__coord" aria-hidden="true">47°13′N — 1°33′O · Quai n°01</p>
+    <p class="hero__coord" aria-hidden="true">{{ textes.ouverture.coordonnees | typo }}</p>
   </div>
   <div class="bandeau" aria-hidden="true">
     <div class="bandeau__piste">
-      {% for i in range(0, 2) %}<span>Entre ombres et lumières</span><span>/</span><span>Prêt pour le combat</span><span>/</span><span>Et pour l’amour</span><span>/</span><span>Entre ciel, terre et mer</span><span>/</span>{% endfor %}
+      {% for i in range(0, 2) %}{% for phrase in textes.ouverture.bandeau %}<span>{{ phrase | typo }}</span><span>/</span>{% endfor %}{% endfor %}
     </div>
   </div>
 </section>
@@ -72,41 +72,39 @@ permalink: /
 <!-- ÉCRAN 2 — L'UNIVERS -->
 <section id="univers" class="ecran ecran--image ecran--image-droite">
   <img class="ecran__flou" src="/assets/img/univers-800.jpg" alt="" aria-hidden="true" width="800" height="800" loading="lazy">
-  <img class="ecran__photo" src="/assets/img/univers-1400.jpg" srcset="/assets/img/univers-800.jpg 800w, /assets/img/univers-1400.jpg 1400w" sizes="100vw" width="1400" height="1400" loading="lazy" alt="Les ombres des quatre musiciens sur le sol d’un hangar, traversé par un câble qui serpente">
+  <img class="ecran__photo" src="/assets/img/univers-1400.jpg" srcset="/assets/img/univers-800.jpg 800w, /assets/img/univers-1400.jpg 1400w" sizes="100vw" width="1400" height="1400" loading="lazy" alt="{{ textes.photos.univers }}">
   <div class="wrap ecran__contenu univers">
-    <p class="label">01 — L’univers</p>
-    <p class="univers__intro">Ce quatuor nantais vous embarquera dans sa poésie entre ombres et lumières pour aller explorer votre humanité. Vous ressortirez plus vivant que jamais, prêt pour le combat et pour l’amour&nbsp;!</p>
+    <p class="label">{{ textes.univers.intitule | typo }}</p>
+    <p class="univers__intro">{{ textes.univers.texte | typo }}</p>
   </div>
 </section>
 
 <!-- ÉCRAN 3 — MAIS QUI ÊTES-VOUS ? -->
 <section class="ecran">
   <div class="wrap ecran__contenu poeme-bloc">
-    <h2 class="univers__question">Mais qui êtes-vous&nbsp;?</h2>
+    <h2 class="univers__question">{{ textes.poeme.question | typo }}</h2>
     <ul class="poeme">
-      <li>Vous filez l’amour au long cours au fil du fleuve…</li>
-      <li>Ou vous sublimez le fracas de votre vie dans des amours débridés.</li>
-      <li>Vous ressentez la chaleur humaine au-delà des réseaux, de celle qui vous réchauffe, ou de celle qui vous brûle…</li>
-      <li>Et si le destin semble vous engloutir, il y a toujours une issue&nbsp;; celle de rejoindre l’horizon de vos rêves… ou de vos cauchemars, tel un coureur de grèves, entre ciel, terre et mer.</li>
+      {% for strophe in textes.poeme.strophes %}<li>{{ strophe | typo }}</li>
+      {% endfor %}
     </ul>
-    <p class="univers__signature">ZETKI&nbsp;?</p>
+    <p class="univers__signature">{{ textes.poeme.signature | typo }}</p>
   </div>
 </section>
 
 <!-- ÉCRANS 4 et 5 — CHANSONS (un écran par clip) -->
-{% for clip in site.clips %}
+{% for clip in textes.chansons.clips %}
 <section {% if loop.first %}id="chansons" {% endif %}class="ecran">
   <article class="wrap ecran__contenu grille-2 clip{% if loop.index is even %} clip--inverse{% endif %}">
     <a class="clip__media" href="https://www.youtube.com/watch?v={{ clip.youtube }}" data-youtube="{{ clip.youtube }}" data-titre="{{ clip.titre }}" aria-label="Lire le clip {{ clip.titre }}">
       <img src="/assets/img/{{ clip.vignette }}-1800.jpg" srcset="/assets/img/{{ clip.vignette }}-900.jpg 900w, /assets/img/{{ clip.vignette }}-1800.jpg 1800w" sizes="(orientation: landscape) 55vw, 100vw" width="1800" height="934" loading="lazy" alt="">
       <span class="clip__lecture" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" fill="currentColor"/></svg></span>
-      <span class="clip__etiquette">Clip officiel</span>
+      <span class="clip__etiquette">{{ textes.chansons.etiquette | typo }}</span>
     </a>
     <div class="clip__texte">
-      <p class="label label--olive">02 — Chansons · Titre n°{{ loop.index }}</p>
-      <h2 class="clip__titre">{{ clip.titre }}</h2>
-      <blockquote class="clip__paroles">{{ clip.paroles }}</blockquote>
-      <a class="lien-caps" href="https://www.youtube.com/watch?v={{ clip.youtube }}">Regarder sur YouTube →</a>
+      <p class="label label--olive">{{ textes.chansons.intitule | replace("{n}", loop.index) | typo }}</p>
+      <h2 class="clip__titre">{{ clip.titre | typo }}</h2>
+      <blockquote class="clip__paroles">{{ clip.paroles | typo }}</blockquote>
+      <a class="lien-caps" href="https://www.youtube.com/watch?v={{ clip.youtube }}">{{ textes.chansons.lien_youtube | typo }}</a>
     </div>
   </article>
 </section>
@@ -115,18 +113,19 @@ permalink: /
 <!-- ÉCRAN 6 — LE GROUPE -->
 <section id="groupe" class="ecran ecran--image">
   <img class="ecran__flou" src="/assets/img/groupe-1000.jpg" alt="" aria-hidden="true" width="1000" height="667" loading="lazy">
-  <img class="ecran__photo" src="/assets/img/groupe-2000.jpg" srcset="/assets/img/groupe-1000.jpg 1000w, /assets/img/groupe-2000.jpg 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" alt="Les quatre membres de ZETKI, souriants, serrés les uns contre les autres devant une enseigne de fête foraine">
+  <img class="ecran__photo" src="/assets/img/groupe-2000.jpg" srcset="/assets/img/groupe-1000.jpg 1000w, /assets/img/groupe-2000.jpg 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" alt="{{ textes.photos.groupe }}">
   <div class="wrap ecran__contenu">
-    <p class="label">03 — Le groupe</p>
-    <h2 class="titre groupe__titre">Né à l’automne 2019, <em>pour mieux nous trouver.</em></h2>
+    <p class="label">{{ textes.groupe.intitule | typo }}</p>
+    <h2 class="titre groupe__titre">{{ textes.groupe.titre | typo }} <em>{{ textes.groupe.titre_suite | typo }}</em></h2>
   </div>
 </section>
 
 <!-- ÉCRAN 7 — BIO -->
 <section class="ecran">
   <div class="wrap ecran__contenu bio">
-    <p class="bio__premier"><span class="lettrine" aria-hidden="true">Z</span><span class="visuellement-cache">Z</span>ETKI se forme autour d’une base chant, guitare, basse et batterie pour créer ses propres compositions. Nos influences vont du rock FM des années 90 au rock indépendant et alternatif des premières heures, en passant par la pop rock anglaise de ces vingt dernières années.</p>
-    <p>Le premier confinement donne au groupe l’occasion de développer sa créativité. Des textes en attente de musique et des musiques en attente de textes&nbsp;: nous avons surfé sur l’isolement pour composer d’une manière inédite, à distance. Cela aboutira à notre premier EP en 2021, au studio Batiskaf, et à nos premiers concerts. En 2024, nos 16 titres sortent du bois.</p>
+    {% set bio1 = textes.bio.premier_paragraphe | trim %}
+    <p class="bio__premier"><span class="lettrine" aria-hidden="true">{{ bio1[0] }}</span><span class="visuellement-cache">{{ bio1[0] }}</span>{{ bio1.slice(1) | typo }}</p>
+    <p>{{ textes.bio.second_paragraphe | typo }}</p>
   </div>
 </section>
 
@@ -134,14 +133,14 @@ permalink: /
 <section class="ecran">
   <div class="wrap ecran__contenu grille-2 lineup">
     <figure>
-      <img src="/assets/img/lineup-1400.jpg" srcset="/assets/img/lineup-800.jpg 800w, /assets/img/lineup-1400.jpg 1400w" sizes="(orientation: landscape) 45vw, 100vw" width="1400" height="1120" loading="lazy" alt="Les quatre musiciens portant des masques de soudeur sous la coque d’un navire, chacun avec son portrait posé à ses pieds">
-      <figcaption>Sous les masques.</figcaption>
+      <img src="/assets/img/lineup-1400.jpg" srcset="/assets/img/lineup-800.jpg 800w, /assets/img/lineup-1400.jpg 1400w" sizes="(orientation: landscape) 45vw, 100vw" width="1400" height="1120" loading="lazy" alt="{{ textes.photos.lineup }}">
+      <figcaption>{{ textes.lineup.legende_photo | typo }}</figcaption>
     </figure>
     <div class="lineup__liste">
-      <h3 class="label">Line-up</h3>
+      <h3 class="label">{{ textes.lineup.intitule | typo }}</h3>
       <ul class="lineup__ul">
-        {% for m in site.lineup %}
-        <li><span class="lineup__nom">{{ m.nom }}</span><span class="label label--olive">{{ m.role }}</span></li>
+        {% for m in textes.lineup.membres %}
+        <li><span class="lineup__nom">{{ m.nom | typo }}</span><span class="label label--olive">{{ m.role | typo }}</span></li>
         {% endfor %}
       </ul>
     </div>
@@ -150,15 +149,15 @@ permalink: /
 
 <!-- ÉCRAN 9 — INFLUENCES -->
 <section class="ecran">
-  <blockquote class="wrap ecran__contenu citation">Si vous aimez Feu! Chatterton, Bashung, Thiéfaine… l’univers de ZETKI vous parlera.</blockquote>
+  <blockquote class="wrap ecran__contenu citation">{{ textes.influences.citation | typo }}</blockquote>
 </section>
 
 <!-- ÉCRAN 10 — SCÈNE -->
 <section id="scene" class="ecran scene">
   <div class="wrap ecran__contenu grille-2">
     <div class="scene__colonne">
-      <p class="label">04 — Scène</p>
-      <h2 class="titre">En concert</h2>
+      <p class="label">{{ textes.scene.intitule | typo }}</p>
+      <h2 class="titre">{{ textes.scene.titre | typo }}</h2>
       {% if prochains.length %}
       <ul class="dates">
         {% for c in prochains %}
@@ -168,16 +167,16 @@ permalink: /
             <span class="dates__salle">{% if c.lien %}<a href="{{ c.lien }}">{{ c.salle }}</a>{% else %}{{ c.salle }}{% endif %}{% if c.ville %} — {{ c.ville }}{% endif %}</span>
             {% if c.info %}<span class="dates__info">{{ c.info }}</span>{% endif %}
           </span>
-          {% if c.billetterie %}<a class="lien-caps" href="{{ c.billetterie }}">Billets →</a>{% endif %}
+          {% if c.billetterie %}<a class="lien-caps" href="{{ c.billetterie }}">{{ textes.scene.billets | typo }}</a>{% endif %}
         </li>
         {% endfor %}
       </ul>
       {% else %}
-      <p class="dates__vide">Prochaines dates bientôt annoncées. Vous voulez nous programmer&nbsp;? <a href="#contact">Écrivez-nous.</a></p>
+      <p class="dates__vide">{{ textes.scene.sans_date | typo }} <a href="#contact">{{ textes.scene.sans_date_lien | typo }}</a></p>
       {% endif %}
     </div>
     <div class="scene__colonne scene__colonne--bas">
-      <p class="label">Déjà joué</p>
+      <p class="label">{{ textes.scene.deja_joue | typo }}</p>
       <ul class="deja-joue">
         {% for l in passes %}
         <li>{% if l.lien %}<a href="{{ l.lien }}">{{ l.salle }}</a>{% else %}{{ l.salle }}{% endif %}{% if l.ville %} <small>{{ l.ville }}</small>{% endif %}</li>
@@ -191,39 +190,39 @@ permalink: /
 <section id="ecouter" class="ecran ecouter-ecran">
   <div class="wrap ecran__contenu ecouter">
     <div>
-      <p class="label">05 — Écouter</p>
-      <h2 class="titre">Écouter</h2>
+      <p class="label">{{ textes.ecouter.intitule | typo }}</p>
+      <h2 class="titre">{{ textes.ecouter.titre | typo }}</h2>
     </div>
     <div class="tuiles">
-      {% for p in site.plateformes %}
-      <a class="tuile" href="{{ p.url }}">{{ p.nom }}<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M5 17L17 5M8 5h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      {% for p in textes.ecouter.plateformes %}
+      <a class="tuile" href="{{ p.url }}">{{ p.nom | typo }}<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22"><path d="M5 17L17 5M8 5h9v9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
       {% endfor %}
     </div>
   </div>
-  <img class="bande" src="/assets/img/bande-2400.jpg" srcset="/assets/img/bande-1200.jpg 1200w, /assets/img/bande-2400.jpg 2400w" sizes="100vw" width="2400" height="809" loading="lazy" alt="Au sol, les portraits des quatre musiciens posés devant leurs pieds et leurs instruments">
+  <img class="bande" src="/assets/img/bande-2400.jpg" srcset="/assets/img/bande-1200.jpg 1200w, /assets/img/bande-2400.jpg 2400w" sizes="100vw" width="2400" height="809" loading="lazy" alt="{{ textes.photos.bande }}">
 </section>
 
 <!-- ÉCRAN 12 — CONTACT -->
 <section id="contact" class="ecran contact">
   <div class="wrap ecran__contenu grille-2 contact__grille">
     <div class="scene__colonne">
-      <p class="label">06 — Contact &amp; booking</p>
-      <h2 class="contact__titre">Écrivez-nous.</h2>
+      <p class="label">{{ textes.contact.intitule | typo }}</p>
+      <h2 class="contact__titre">{{ textes.contact.titre | typo }}</h2>
     </div>
     <div class="contact__cartes">
       <div class="contact__carte">
-        <p class="label">{{ site.contact.libelle }}</p>
-        <p class="contact__nom">{{ site.contact.nom }}</p>
-        <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
-        {% if site.contact.telephone_sur_le_site %}<a href="tel:{{ site.contact.telephone | replace(' ', '') }}">{{ site.contact.telephone }}</a>{% endif %}
+        <p class="label">{{ textes.contact.groupe.libelle | typo }}</p>
+        <p class="contact__nom">{{ textes.contact.groupe.nom | typo }}</p>
+        <a href="mailto:{{ textes.contact.groupe.email }}">{{ textes.contact.groupe.email }}</a>
+        {% if textes.contact.groupe.afficher_telephone_sur_le_site %}<a href="tel:{{ textes.contact.groupe.telephone | replace(' ', '') }}">{{ textes.contact.groupe.telephone }}</a>{% endif %}
       </div>
       <div class="contact__carte">
-        <p class="label">Label</p>
-        <p class="contact__nom">{{ site.label.nom }}</p>
-        <a href="mailto:{{ site.label.email }}">{{ site.label.email }}</a>
-        {% if site.label.url %}<a href="{{ site.label.url }}">{{ site.label.url | replace("https://www.", "") }} ↗</a>{% endif %}
+        <p class="label">{{ textes.contact.label.libelle | typo }}</p>
+        <p class="contact__nom">{{ textes.contact.label.nom | typo }}</p>
+        <a href="mailto:{{ textes.contact.label.email }}">{{ textes.contact.label.email }}</a>
+        {% if textes.contact.label.site %}<a href="{{ textes.contact.label.site }}">{{ textes.contact.label.site | replace("https://www.", "") | replace("https://", "") }} ↗</a>{% endif %}
       </div>
-      <a class="btn btn--noir contact__kit" href="/kit-presse-zetki.pdf" download>Télécharger le kit presse (PDF)<svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path d="M8 1v13M2 9l6 6 6-6M1 17h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a class="btn btn--noir contact__kit" href="/kit-presse-zetki.pdf" download>{{ textes.contact.bouton_kit | typo }}<svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path d="M8 1v13M2 9l6 6 6-6M1 17h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
     </div>
   </div>
 </section>

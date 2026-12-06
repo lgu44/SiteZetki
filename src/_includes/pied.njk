@@ -1,8 +1,8 @@
 <footer class="pied">
   <div class="pied__marque">
     <img src="/assets/img/embleme-clair.png" alt="" width="719" height="951">
-    <span>© {{ "" | annee }} ZETKI — Nantes</span>
+    <span>© {{ "" | annee }} {{ textes.pied.signature | typo }}</span>
   </div>
-  <a href="{{ site.label.url }}" aria-label="Fleuve Production, le label de ZETKI (site du festival Fleuve)"><img class="pied__label" src="/assets/img/fleuve-production.png" alt="" width="259" height="123"></a>
-  <span>Photos&nbsp;: {{ site.credit_photo }} · <a href="/mentions-legales/">Mentions légales</a></span>
+  <a href="{{ textes.contact.label.site }}" aria-label="{{ textes.contact.label.nom }}, le label de ZETKI (site du festival Fleuve)"><img class="pied__label" src="/assets/img/fleuve-production.png" alt="" width="259" height="123"></a>
+  <span>{{ (textes.pied.credit + " : " + textes.pied.photographe) | typo }} · <a href="/mentions-legales/">{{ textes.pied.mentions | typo }}</a></span>
 </footer>
