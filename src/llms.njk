@@ -11,7 +11,7 @@ eleventyExcludeFromCollections: true
 - Line-up : {% for m in site.lineup %}{{ m.nom }} ({{ m.role | lower }}){% if not loop.last %}, {% endif %}{% endfor %}
 - Influences : rock FM des années 90, rock indépendant et alternatif, pop rock anglaise ; dans l’esprit de Feu! Chatterton, Bashung, Thiéfaine
 - Premier EP en 2021, enregistré au studio Batiskaf ; 16 titres ; premiers concerts en 2024
-- Label : {{ site.label.nom }}
+- Label : [{{ site.label.nom }}]({{ site.label.url }})
 - Photos : {{ site.credit_photo }}
 
 ## Liens officiels
@@ -34,4 +34,4 @@ eleventyExcludeFromCollections: true
 ## Contact
 
 - {{ site.contact.libelle }} : {{ site.contact.nom }}, {{ site.contact.email }}
-- Label : {{ site.label.nom }}, {{ site.label.email }}
+- Label : {{ site.label.nom }}, {{ site.label.email }}, {{ site.label.url }}

@@ -19,7 +19,7 @@ permalink: /
   "foundingLocation": { "@type": "Place", "name": "Nantes" },
   "location": { "@type": "Place", "name": "Nantes", "address": { "@type": "PostalAddress", "addressLocality": "Nantes", "addressCountry": "FR" } },
   "logo": {{ (site.url + "/assets/img/favicon-512.png") | json | safe }},
-  "recordLabel": { "@type": "Organization", "name": {{ site.label.nom | json | safe }} },
+  "recordLabel": { "@type": "Organization", "name": {{ site.label.nom | json | safe }}{% if site.label.url %}, "url": {{ site.label.url | json | safe }}{% endif %} },
   "member": [{% for m in site.lineup %}{ "@type": "OrganizationRole", "member": { "@type": "Person", "name": {{ m.nom | json | safe }} }, "roleName": {{ m.role | json | safe }} }{% if not loop.last %},{% endif %}{% endfor %}],
   "sameAs": [{% for p in site.plateformes %}{{ p.url | json | safe }},{% endfor %}{% for u in site.autres_profils %}{{ u | json | safe }}{% if not loop.last %},{% endif %}{% endfor %}]{% if prochains.length %},
   "event": [{% for c in prochains %}{
@@ -220,6 +220,7 @@ permalink: /
         <p class="label">Label</p>
         <p class="contact__nom">{{ site.label.nom }}</p>
         <a href="mailto:{{ site.label.email }}">{{ site.label.email }}</a>
+        {% if site.label.url %}<a href="{{ site.label.url }}">{{ site.label.url | replace("https://www.", "") }} ↗</a>{% endif %}
       </div>
       <a class="btn btn--noir contact__kit" href="/kit-presse-zetki.pdf" download>Télécharger le kit presse (PDF)<svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path d="M8 1v13M2 9l6 6 6-6M1 17h14" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
     </div>
