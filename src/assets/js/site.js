@@ -1,5 +1,20 @@
 // ZETKI — petits comportements du site (aucun traceur, aucun cookie).
 
+// En-tête fixe et bouton « haut de page »
+(function () {
+  const entete = document.querySelector(".entete");
+  const haut = document.querySelector(".haut");
+  const hero = document.querySelector(".hero");
+  function majDefilement() {
+    const y = window.scrollY;
+    if (entete) entete.classList.toggle("est-compact", !hero || y > 60);
+    if (haut) haut.classList.toggle("est-visible", y > (hero ? hero.offsetHeight * 0.8 : 400));
+  }
+  window.addEventListener("scroll", majDefilement, { passive: true });
+  window.addEventListener("resize", majDefilement);
+  majDefilement();
+})();
+
 // Menu mobile
 (function () {
   const bouton = document.querySelector(".nav__bouton");

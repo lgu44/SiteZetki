@@ -137,6 +137,7 @@ eleventyExcludeFromCollections: true
       <p class="label">Label</p>
       <p class="contact__nom">{{ site.label.nom }}</p>
       <a href="mailto:{{ site.label.email }}">{{ site.label.email }}</a>
+      <a href="{{ site.label.url }}">{{ site.label.url | replace("https://www.", "") }}</a>
     </div>
     <a class="contact__site" href="{{ site.url }}">{{ site.domaine }}</a>
   </div>
