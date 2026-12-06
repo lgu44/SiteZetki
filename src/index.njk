@@ -176,7 +176,7 @@ permalink: /
       <p class="label">Déjà joué</p>
       <ul class="deja-joue">
         {% for l in passes %}
-        <li>{{ l.salle }}{% if l.ville %} <small>{{ l.ville }}</small>{% endif %}</li>
+        <li>{% if l.lien %}<a href="{{ l.lien }}">{{ l.salle }}</a>{% else %}{{ l.salle }}{% endif %}{% if l.ville %} <small>{{ l.ville }}</small>{% endif %}</li>
         {% endfor %}
       </ul>
     </div>

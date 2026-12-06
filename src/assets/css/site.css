@@ -288,6 +288,7 @@ ul, ol { list-style: none; padding: 0; }
 .dates__info { font-size: 15px; color: var(--discret); }
 .dates__vide { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.4; color: var(--texte-2); padding: 22px 0; border-top: 1px solid var(--ligne); border-bottom: 1px solid var(--ligne); }
 .deja-joue { display: flex; flex-direction: column; gap: 4px; font-weight: 200; font-size: clamp(30px, 3vw, 44px); line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; }
+.deja-joue a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 .deja-joue small { font-size: 0.45em; letter-spacing: 0.2em; color: var(--discret); }
 
 .bande { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; }

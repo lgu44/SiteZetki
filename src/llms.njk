@@ -29,7 +29,7 @@ eleventyExcludeFromCollections: true
 
 {% if prochains.length %}{% for c in prochains %}- {{ c.date }} : {{ c.salle | safe }}{% if c.ville %}, {{ c.ville | safe }}{% endif %}
 {% endfor %}{% else %}- Prochaines dates annoncées sur {{ site.url }}/#scene
-{% endif %}- Déjà joué : {% for l in passes %}{{ l.salle | safe }}{% if not loop.last %} ; {% endif %}{% endfor %}
+{% endif %}- Déjà joué : {% for l in passes %}{% if l.lien %}[{{ l.salle | safe }}]({{ l.lien }}){% else %}{{ l.salle | safe }}{% endif %}{% if not loop.last %} ; {% endif %}{% endfor %}
 
 ## Contact
 
