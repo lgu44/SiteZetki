@@ -128,7 +128,7 @@ permalink: /
       <h2 class="titre">Né à l’automne 2019, <em>pour mieux nous trouver.</em></h2>
       <div class="bio">
         <p class="bio__premier"><span class="lettrine" aria-hidden="true">Z</span><span class="visuellement-cache">Z</span>ETKI se forme autour d’une base chant, guitare, basse et batterie pour créer ses propres compositions. Nos influences vont du rock FM des années 90 au rock indépendant et alternatif des premières heures, en passant par la pop rock anglaise de ces vingt dernières années.</p>
-        <p>Le premier confinement donne au groupe l’occasion de développer sa créativité. Des textes en attente de musique et des musiques en attente de textes&nbsp;: nous avons surfé sur l’isolement pour composer d’une manière inédite, à distance. Cela aboutira à notre premier EP en 2021, au studio Batiskaf. En 2024, nos 16 titres sortent du bois avec les premiers concerts.</p>
+        <p>Le premier confinement donne au groupe l’occasion de développer sa créativité. Des textes en attente de musique et des musiques en attente de textes&nbsp;: nous avons surfé sur l’isolement pour composer d’une manière inédite, à distance. Cela aboutira à notre premier EP en 2021, au studio Batiskaf, et à nos premiers concerts. En 2024, nos 16 titres sortent du bois.</p>
       </div>
     </div>
     <div class="grille-2 lineup">
@@ -176,7 +176,7 @@ permalink: /
       <p class="label">Déjà joué</p>
       <ul class="deja-joue">
         {% for l in passes %}
-        <li>{{ l.salle }}{% if l.ville %} <small>{{ l.ville }}</small>{% endif %}</li>
+        <li>{% if l.lien %}<a href="{{ l.lien }}">{{ l.salle }}</a>{% else %}{{ l.salle }}{% endif %}{% if l.ville %} <small>{{ l.ville }}</small>{% endif %}</li>
         {% endfor %}
       </ul>
     </div>

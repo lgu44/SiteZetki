@@ -30,6 +30,9 @@ content:
       - name: info
         label: Précision (facultatif, ex. « entrée libre », « avec … »)
         type: string
+      - name: lien
+        label: Page de l’événement (facultatif, affichée ensuite dans « Déjà joué »)
+        type: string
 
   - name: lieux
     label: Déjà joué (lieux sans date)
@@ -43,4 +46,7 @@ content:
         required: true
       - name: ville
         label: Ville
+        type: string
+      - name: lien
+        label: Page de l’événement (facultatif)
         type: string
