@@ -11,7 +11,7 @@
     "nom": "Philippe",
     "email": "proy.nantes@gmail.com",
     "telephone": "06 79 57 21 30",
-    "telephone_sur_le_site": false
+    "telephone_sur_le_site": true
   },
   "label": {
     "nom": "Fleuve Production",

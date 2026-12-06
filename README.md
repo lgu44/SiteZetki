@@ -56,7 +56,7 @@ Site du groupe rock nantais ZETKI : une page d’accueil (univers, clips, groupe
 | Photos | `src/assets/img/` (deux tailles par photo : petite et grande) |
 | Mentions légales | `src/mentions-legales.njk` |
 
-Le numéro de téléphone figure dans le kit presse mais pas sur le site. Pour l’afficher aussi sur le site, passer `"telephone_sur_le_site"` à `true` dans `src/_data/site.json`.
+Le numéro de téléphone du contact groupe figure sur le site et dans le kit presse. Pour le retirer du site (il restera dans le kit), passer `"telephone_sur_le_site"` à `false` dans `src/_data/site.json`.
 
 ## 4. Référencement (Google, Bing, assistants IA)
 
