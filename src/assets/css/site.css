@@ -245,6 +245,31 @@ html { scroll-snap-type: y proximity; }
   writing-mode: vertical-rl; transform: rotate(180deg);
 }
 .hero .bandeau { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; }
+/* Écran horizontal (ordinateur, tablette couchée) : la photo entière, calée à droite, se fond dans le décor
+   par son bord gauche ; le logo et le texte forment une colonne à gauche, centrée en hauteur. */
+@media (orientation: landscape) {
+  .hero { justify-content: center; padding: 0 0 var(--bandeau-h); }
+  .hero__photo {
+    left: auto; right: 0; top: 0; bottom: var(--bandeau-h); margin-block: auto;
+    width: min(100%, 100svh - var(--bandeau-h)); height: auto; aspect-ratio: 1 / 1; object-fit: cover;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.55) 10%, #000 24%);
+            mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.55) 10%, #000 24%);
+  }
+  .hero__contenu { padding: calc(var(--entete-h) + 2rem) var(--marge) 2rem; align-items: stretch; }
+  .hero__bloc {
+    flex-direction: column; flex-wrap: nowrap; align-items: flex-start; align-self: center;
+    gap: clamp(1.25rem, 3svh, 3rem);
+    width: max(28rem, 100vw - min(100vw, 100svh - var(--bandeau-h)) - var(--marge) + 4vw); max-width: 100%;
+  }
+  .hero__logo { height: clamp(8rem, min(20vw, 26svh), 24rem); }
+  .hero__texte { flex: none; width: 100%; }
+  .hero__coord { display: none; } /* tomberait sur un musicien */
+}
+/* Téléphone couché : écran très bas */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero__logo { height: 4.5rem; }
+  .hero__accroche { display: none; }
+}
 @media (orientation: portrait) {
   /* Téléphone et tablette en portrait : la photo entière en haut ; le logo et le texte se posent
      sur le bas de la photo, qui se fond dans le décor (comme sur ordinateur). Visages et silhouettes restent nets. */
@@ -252,7 +277,7 @@ html { scroll-snap-type: y proximity; }
   .hero__coord { display: none; }
   .hero__photo {
     position: relative; top: auto; bottom: auto; left: auto; right: auto;
-    width: min(100%, 56svh); height: auto; aspect-ratio: 1 / 1; margin-inline: auto; object-fit: contain; object-position: 50% 50%;
+    width: min(100%, 56svh); height: auto; aspect-ratio: 1 / 1; margin: 0 auto; object-fit: contain; object-position: 50% 50%;
     -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 52%, rgba(0,0,0,0.5) 76%, transparent 100%);
             mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 52%, rgba(0,0,0,0.5) 76%, transparent 100%);
   }
@@ -443,3 +468,66 @@ html { scroll-snap-type: y proximity; }
 .page-simple h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.75rem, 5vw, 4.375rem); line-height: 1; margin-bottom: 2.5rem; }
 .page-simple h2 { font-weight: 500; font-size: 0.8125rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--olive); margin: 2.5rem 0 0.75rem; }
 .page-simple p { color: var(--texte-2); margin-bottom: 0.75rem; }
+
+/* ---------- Grands écrans (à partir de 1600 px de large, à l'horizontale) ----------
+   Le contenu occupe environ 85 % de la largeur ; chaque séquence se recompose pour remplir l'écran
+   au lieu de rester calée à gauche : poème et bio sur deux colonnes, clips et photos plus grands, titres plus présents. */
+@media (orientation: landscape) and (min-width: 1600px) {
+  .wrap { max-width: 90vw; }
+  .titre { font-size: clamp(3.125rem, 5.4vw, 7rem); }
+
+  /* L'univers */
+  .univers__intro { font-size: clamp(1.625rem, 2.9vw, 3.5rem); max-width: 58vw; }
+
+  /* Poème : la question à gauche, les strophes à droite */
+  .poeme-bloc { max-width: 90vw; display: grid; grid-template-columns: 0.85fr 1.15fr; column-gap: 6vw; row-gap: clamp(1.125rem, 3svh, 2.25rem); align-items: center; }
+  .univers__question { grid-column: 1; grid-row: 1 / span 2; font-size: clamp(2.875rem, 6.8vw, 10rem); }
+  .poeme { grid-column: 2; grid-row: 1; font-size: clamp(1.1875rem, 1.75vw, 2.125rem); }
+  .univers__signature { grid-column: 2; grid-row: 2; font-size: clamp(1.5rem, 2.4vw, 3rem); }
+
+  /* Clips : la vignette prend les deux tiers */
+  .clip { grid-template-columns: 1.75fr 1fr; }
+  .clip--inverse { grid-template-columns: 1fr 1.75fr; }
+  .clip__titre { font-size: clamp(2.25rem, 3.6vw, 5rem); }
+  .clip__paroles { font-size: clamp(1.1875rem, 1.45vw, 1.875rem); }
+  .clip__lecture { width: 6rem; height: 6rem; left: 2rem; bottom: 2rem; }
+  .clip__lecture svg { width: 1.75rem; height: auto; }
+
+  /* Groupe et bio : deux colonnes */
+  .groupe__titre { max-width: 70vw; }
+  .bio { max-width: 90vw; display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 6vw; align-items: start; font-size: clamp(1.0625rem, 1.5vw, 2rem); }
+  .bio__premier { font-size: clamp(1.1875rem, 1.95vw, 2.625rem); }
+  .lettrine { font-size: clamp(4.5rem, 7.4vw, 10rem); }
+
+  /* Line-up */
+  .lineup__nom { font-size: clamp(2.25rem, 5vw, 6rem); }
+  .lineup figcaption { font-size: 1.375rem; }
+
+  /* Influences */
+  .citation { max-width: 80vw; font-size: clamp(2.125rem, 5vw, 8rem); }
+
+  /* Scène */
+  .scene .grille-2 { grid-template-columns: 1fr 1.2fr; }
+  .dates__vide { font-size: clamp(1.375rem, 2.3vw, 3rem); }
+  .dates__salle { font-size: 2.25rem; }
+  .dates__jour { font-size: 1.25rem; }
+  .deja-joue { font-size: clamp(1.625rem, 3vw, 4.5rem); }
+
+  /* Écouter : tuiles et bande plus grandes */
+  .tuile { font-size: clamp(1.5rem, 1.9vw, 2.75rem); padding-block: clamp(1.25rem, 4svh, 3.5rem); }
+  .tuile svg { width: 1.75rem; height: auto; }
+  .bande { width: min(100%, 42svh * 2400 / 809); }
+
+  /* Contact */
+  .contact__grille { grid-template-columns: 1fr 1.25fr; }
+  .contact__titre { font-size: clamp(4rem, 8vw, 12rem); }
+  .contact__nom { font-size: clamp(1.875rem, 2.9vw, 4rem); }
+  .contact__carte { font-size: clamp(1.125rem, 1.25vw, 1.75rem); gap: 0.75rem; min-width: 0; overflow-wrap: anywhere; }
+  .contact .btn { min-height: 4.25rem; font-size: 1.0625rem; padding-inline: 2rem; }
+
+  /* Ouverture */
+  .hero__slogan { font-size: clamp(2.375rem, 3.8vw, 5rem); }
+  .hero__accroche { font-size: clamp(1.125rem, 1.4vw, 1.75rem); }
+  .hero__texte { max-width: 52rem; }
+  .btn { min-height: 3.75rem; font-size: 1rem; padding-inline: 2rem; }
+}
