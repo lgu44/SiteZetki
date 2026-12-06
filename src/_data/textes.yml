@@ -1,0 +1,272 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  ZETKI — TOUS LES TEXTES DU SITE ET DU KIT PRESSE
+#
+#  Comment modifier :
+#  • Changez uniquement le texte à DROITE des deux-points (« : »).
+#    Ne touchez pas aux noms à gauche (titre, accroche, strophes…).
+#  • Gardez les guillemets "…" quand ils sont présents.
+#  • Les textes longs sont sous un « >- » : écrivez-les sur plusieurs lignes
+#    si vous voulez, en gardant le même décalage (retrait) ; ils seront
+#    réunis en un seul paragraphe.
+#  • Les listes commencent par un tiret « - » : on peut ajouter ou retirer
+#    une ligne (une strophe, un membre, une plateforme…).
+#  • Typographie automatique : écrivez « ? ! : ; » avec une espace normale
+#    devant, le site met lui-même l’espace insécable.
+#  • Les dates de concerts et les lieux « Déjà joué » ne sont pas ici :
+#    ils se gèrent avec le formulaire en ligne (Pages CMS).
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+# ── Page (onglet du navigateur, Google, partages) ───────────────────────────
+page:
+  titre: "ZETKI — Groupe de rock à Nantes"
+  # Le résumé affiché par Google et lors des partages (≈ 160 caractères)
+  description: >-
+    ZETKI, quatuor rock nantais : compositions originales en français, une
+    guitare punchy et lyrique sur une rythmique groovy basse-batterie. Une
+    poésie entre ombres et lumières.
+
+
+# ── Menu ─────────────────────────────────────────────────────────────────────
+menu:
+  accueil: "Accueil"
+  univers: "L’univers"
+  chansons: "Chansons"
+  groupe: "Le groupe"
+  scene: "Scène"
+  contact: "Contact"
+  ecouter: "Écouter"
+  bouton_menu: "Menu"
+  bouton_fermer: "Fermer"
+
+
+# ── Écran 1 : ouverture ─────────────────────────────────────────────────────
+ouverture:
+  intitule: "Quatuor rock · Nantes"
+  slogan: "Entre ombres et lumières"
+  accroche: >-
+    Des chansons rock emmenées par une guitare punchy et lyrique, sur une
+    rythmique groovy basse-batterie.
+  bouton_ecouter: "Écouter ZETKI"
+  bouton_clips: "Voir les clips"
+  coordonnees: "47°13′N — 1°33′O · Quai n°01"
+  # Phrases du bandeau olive qui défile
+  bandeau:
+    - "Entre ombres et lumières"
+    - "Prêt pour le combat"
+    - "Et pour l’amour"
+    - "Entre ciel, terre et mer"
+
+
+# ── Écran 2 : l’univers ─────────────────────────────────────────────────────
+univers:
+  intitule: "01 — L’univers"
+  texte: >-
+    Ce quatuor nantais vous embarquera dans sa poésie entre ombres et lumières
+    pour aller explorer votre humanité. Vous ressortirez plus vivant que
+    jamais, prêt pour le combat et pour l’amour !
+
+
+# ── Écran 3 : le poème ──────────────────────────────────────────────────────
+poeme:
+  question: "Mais qui êtes-vous ?"
+  strophes:
+    - "Vous filez l’amour au long cours au fil du fleuve…"
+    - "Ou vous sublimez le fracas de votre vie dans des amours débridés."
+    - >-
+      Vous ressentez la chaleur humaine au-delà des réseaux, de celle qui vous
+      réchauffe, ou de celle qui vous brûle…
+    - >-
+      Et si le destin semble vous engloutir, il y a toujours une issue ; celle
+      de rejoindre l’horizon de vos rêves… ou de vos cauchemars, tel un coureur
+      de grèves, entre ciel, terre et mer.
+  signature: "ZETKI ?"
+
+
+# ── Écrans 4 et 5 : les clips (un écran par clip) ───────────────────────────
+chansons:
+  # {n} est remplacé par le numéro du clip
+  intitule: "02 — Chansons · Titre n°{n}"
+  etiquette: "Clip officiel"
+  lien_youtube: "Regarder sur YouTube →"
+  clips:
+    - titre: "La fille de l’Oregon"
+      paroles: >-
+        « Cette sorcière de Salem d’un seul mot vous enchaîne tel Ulysse et ses
+        sirènes et emporte à l’Ouest d’Eden les cowboys de l’amour dérisoire
+        pour un rodéo des grands soirs sur un rythme qui balance tous ceux qui
+        tentent leur chance… »
+      # Code de la vidéo YouTube (ce qui suit « v= » dans l’adresse)
+      youtube: "9ZD2NFwBi4I"
+      # Nom de la vignette (fichiers clip-oregon-900.jpg et -1800.jpg) : à ne pas changer
+      vignette: "clip-oregon"
+    - titre: "Loliflash"
+      paroles: >-
+        « Elle poste un snap pour courtiser sa claque, pour les like de ses
+        followers comme on envoie des fleurs… elle se donne en surface, juste
+        laisser sa trace, pour tisser sa toile sans lever le voile… Loliflash
+        babydol digitale, sur le réseau s’étale, elle se selfie, elle se suffit
+        à elle-même, elle sème, elle s’aime… »
+      youtube: "hdAhtIDrbAM"
+      vignette: "clip-loliflash"
+
+
+# ── Écran 6 : le groupe ─────────────────────────────────────────────────────
+groupe:
+  intitule: "03 — Le groupe"
+  titre: "Né à l’automne 2019,"
+  titre_suite: "pour mieux nous trouver."   # partie en italique olive
+
+
+# ── Écran 7 : la bio ────────────────────────────────────────────────────────
+bio:
+  # La première lettre s’affiche automatiquement en grande lettrine
+  premier_paragraphe: >-
+    ZETKI se forme autour d’une base chant, guitare, basse et batterie pour
+    créer ses propres compositions. Nos influences vont du rock FM des années
+    90 au rock indépendant et alternatif des premières heures, en passant par
+    la pop rock anglaise de ces vingt dernières années.
+  second_paragraphe: >-
+    Le premier confinement donne au groupe l’occasion de développer sa
+    créativité. Des textes en attente de musique et des musiques en attente de
+    textes : nous avons surfé sur l’isolement pour composer d’une manière
+    inédite, à distance. Cela aboutira à notre premier EP en 2021, au studio
+    Batiskaf, et à nos premiers concerts. En 2024, nos 16 titres sortent du
+    bois.
+
+
+# ── Écran 8 : le line-up ────────────────────────────────────────────────────
+lineup:
+  legende_photo: "Sous les masques."
+  intitule: "Line-up"
+  membres:
+    - nom: "Xavier"
+      role: "Chant"
+    - nom: "Cyrille"
+      role: "Guitare"
+    - nom: "Laurent"
+      role: "Basse"
+    - nom: "Philippe"
+      role: "Batterie"
+
+
+# ── Écran 9 : les influences ────────────────────────────────────────────────
+influences:
+  citation: "Si vous aimez Feu! Chatterton, Bashung, Thiéfaine… l’univers de ZETKI vous parlera."
+
+
+# ── Écran 10 : la scène ─────────────────────────────────────────────────────
+scene:
+  intitule: "04 — Scène"
+  titre: "En concert"
+  # Affiché quand aucune date n’est programmée
+  sans_date: "Prochaines dates bientôt annoncées. Vous voulez nous programmer ?"
+  sans_date_lien: "Écrivez-nous."
+  deja_joue: "Déjà joué"
+  billets: "Billets →"
+
+
+# ── Écran 11 : écouter ──────────────────────────────────────────────────────
+ecouter:
+  intitule: "05 — Écouter"
+  titre: "Écouter"
+  plateformes:
+    - nom: "Spotify"
+      url: "https://open.spotify.com/intl-fr/artist/0188A9fGxJTEk46q4rWd0b"
+    - nom: "Deezer"
+      url: "https://www.deezer.com/fr/album/280044522"
+    - nom: "SoundCloud"
+      url: "https://on.soundcloud.com/u2HLZ"
+    - nom: "YouTube"
+      url: "https://www.youtube.com/watch?v=9ZD2NFwBi4I"
+
+
+# ── Écran 12 : contact ──────────────────────────────────────────────────────
+contact:
+  intitule: "06 — Contact & booking"
+  titre: "Écrivez-nous."
+  groupe:
+    libelle: "Contact groupe"
+    nom: "Philippe"
+    email: "proy.nantes@gmail.com"
+    telephone: "06 79 57 21 30"
+    afficher_telephone_sur_le_site: true   # true = affiché, false = masqué (il reste dans le kit presse)
+  label:
+    libelle: "Label"
+    nom: "Fleuve Production"
+    email: "production@festivalfleuve.org"
+    site: "https://www.festivalfleuve.org"
+  bouton_kit: "Télécharger le kit presse (PDF)"
+
+
+# ── Pied de page et crédits ─────────────────────────────────────────────────
+pied:
+  signature: "ZETKI — Nantes"        # précédé automatiquement de « © année »
+  photographe: "Didier Juton"
+  credit: "Photos"
+  mentions: "Mentions légales"
+
+
+# ── Descriptions des photos (lues par Google et les lecteurs d’écran) ───────
+photos:
+  ouverture: "Les quatre membres de ZETKI sous la coque d’un navire en cale sèche, une hélice à leur gauche"
+  univers: "Les ombres des quatre musiciens sur le sol d’un hangar, traversé par un câble qui serpente"
+  groupe: "Les quatre membres de ZETKI, souriants, serrés les uns contre les autres devant une enseigne de fête foraine"
+  lineup: "Les quatre musiciens portant des masques de soudeur sous la coque d’un navire, chacun avec son portrait posé à ses pieds"
+  bande: "Au sol, les portraits des quatre musiciens posés devant leurs pieds et leurs instruments"
+
+
+# ── Kit presse (PDF) ────────────────────────────────────────────────────────
+# Le kit reprend aussi les textes du site : univers, poème, citation, bio,
+# line-up, plateformes, clips, contact.
+kit:
+  titre: "Kit presse"
+  # Texte de présentation en couverture (repris aussi pour les IA)
+  accroche: >-
+    Compositions rock originales en français, emmenées par une guitare punchy
+    et lyrique sur une rythmique groovy basse-batterie. Ce quatuor nantais vous
+    embarquera dans sa poésie entre ombres et lumières.
+  bandeau:
+    - "Prêt pour le combat"
+    - "Et pour l’amour"
+    - "Entre ciel, terre et mer"
+  intitule_univers: "01 — L’univers"
+  intitule_groupe: "02 — Le groupe"
+  intitule_ecouter: "03 — Écouter"
+  reperes:
+    - annee: "2019"
+      texte: "Naissance du quatuor, à l’automne."
+    - annee: "2020"
+      texte: "Premier confinement : composition à distance."
+    - annee: "2021"
+      texte: "Premier EP au studio Batiskaf, premiers concerts."
+    - annee: "2024"
+      texte: "16 titres sortent du bois."
+  appel_qr: "Pour écouter, scannez le QR code"
+  clip_officiel: "Clip officiel"
+  prochaines_dates: "Prochaines dates"
+  sans_date: "Dates à venir sur"   # suivi automatiquement de zetki.fr
+
+
+# ── Fiche pour les moteurs de recherche et les IA (zetki.fr/llms.txt) ──────
+fiche_ia:
+  presentation: "ZETKI est un quatuor rock de Nantes (France), né à l’automne 2019."
+  influences: "rock FM des années 90, rock indépendant et alternatif, pop rock anglaise ; dans l’esprit de Feu! Chatterton, Bashung, Thiéfaine"
+  parcours: "Premier EP en 2021, enregistré au studio Batiskaf (aussi disponible sur YouTube) ; premiers concerts dès 2021 ; 16 titres en 2024"
+
+
+# ── Mentions légales ────────────────────────────────────────────────────────
+mentions:
+  responsable_publication: "Laurent Guinard"
+  editeur: "Site du groupe ZETKI, Nantes."
+  hebergeur: "GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis."
+  donnees: >-
+    Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure
+    d’audience. Les polices sont hébergées sur le site lui-même.
+  donnees_videos: >-
+    Les clips ne se chargent qu’après un clic sur la vignette, depuis
+    youtube-nocookie.com ; YouTube applique alors sa propre politique de
+    confidentialité. Les liens vers Spotify, Deezer, SoundCloud et YouTube
+    mènent à des sites tiers.
+  credits: "Textes et logo : ZETKI, tous droits réservés."
+  polices: "Polices Jost et Instrument Serif sous licence SIL Open Font License."

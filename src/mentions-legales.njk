@@ -10,20 +10,20 @@ description: "Mentions légales du site du groupe ZETKI."
   <h1>Mentions légales</h1>
 
   <h2>Éditeur du site</h2>
-  <p>Site du groupe ZETKI, Nantes.<br>
-  Responsable de la publication&nbsp;: Laurent Guinard<br>
-  Contact&nbsp;: <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></p>
+  <p>{{ textes.mentions.editeur | typo }}<br>
+  Responsable de la publication&nbsp;: {{ textes.mentions.responsable_publication | typo }}<br>
+  Contact&nbsp;: <a href="mailto:{{ textes.contact.groupe.email }}">{{ textes.contact.groupe.email }}</a></p>
 
   <h2>Hébergement</h2>
-  <p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+  <p>{{ textes.mentions.hebergeur | typo }}</p>
 
   <h2>Données personnelles et cookies</h2>
-  <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Les polices sont hébergées sur le site lui-même.</p>
-  <p>Les clips ne se chargent qu’après un clic sur la vignette, depuis youtube-nocookie.com&nbsp;; YouTube applique alors sa propre politique de confidentialité. Les liens vers Spotify, Deezer, SoundCloud et YouTube mènent à des sites tiers.</p>
+  <p>{{ textes.mentions.donnees | typo }}</p>
+  <p>{{ textes.mentions.donnees_videos | typo }}</p>
 
   <h2>Crédits</h2>
-  <p>Photos&nbsp;: {{ site.credit_photo }}. Textes et logo&nbsp;: ZETKI, tous droits réservés.<br>
-  Polices Jost et Instrument Serif sous licence SIL Open Font License.</p>
+  <p>{{ (textes.pied.credit + " : " + textes.pied.photographe) | typo }}. {{ textes.mentions.credits | typo }}<br>
+  {{ textes.mentions.polices | typo }}</p>
 
   <p style="margin-top: 48px"><a class="lien-caps" href="/">← Retour à l’accueil</a></p>
 </main>

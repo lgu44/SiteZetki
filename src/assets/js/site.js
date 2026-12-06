@@ -15,6 +15,17 @@
   majDefilement();
 })();
 
+// Dernier écran : la hauteur du pied de page est mesurée en direct,
+// pour que la séquence Contact et le pied de page tiennent ensemble dans l'écran.
+(function () {
+  const pied = document.querySelector(".pied");
+  if (!pied || !document.querySelector(".contact")) return;
+  const maj = () => document.documentElement.style.setProperty("--pied-h", pied.offsetHeight + "px");
+  maj();
+  if ("ResizeObserver" in window) new ResizeObserver(maj).observe(pied);
+  else window.addEventListener("resize", maj);
+})();
+
 // Menu mobile
 (function () {
   const bouton = document.querySelector(".nav__bouton");

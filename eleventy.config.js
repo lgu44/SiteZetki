@@ -62,6 +62,16 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   eleventyConfig.addFilter("annee", () => new Date().getFullYear());
 
+  // Typographie française pour les textes de textes.yml : échappe le HTML, puis met
+  // une espace insécable devant ? ! : ; » et après « (on peut écrire avec des espaces normales).
+  eleventyConfig.addNunjucksFilter("typo", function (texte) {
+    const html = String(texte ?? "")
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+      .replace(/[  ]+([?!:;»])/g, "&nbsp;$1")
+      .replace(/«[  ]+/g, "«&nbsp;");
+    return this.env.getFilter("safe")(html);
+  });
+
   // QR code vectoriel (SVG) généré au moment de la construction.
   eleventyConfig.addAsyncShortcode("qrcode", async (texte, couleur = "#0F0F0D", fond = "#FFFFFF") => {
     return QRCode.toString(texte, {

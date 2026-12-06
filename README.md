@@ -45,25 +45,29 @@ Site du groupe rock nantais ZETKI : une page d’accueil (univers, clips, groupe
 - **Déjà joué (lieux sans date)** sert aux anciens concerts dont on n’a pas la date.
 - Pour donner l’accès à un autre membre du groupe : l’inviter comme collaborateur du dépôt sur GitHub, ou l’inviter depuis Pages CMS.
 
-## 3. Modifier le reste du contenu
+## 3. Modifier les textes et le reste du contenu
+
+**Tous les textes** du site, du kit presse, de la fiche pour les IA et des mentions légales sont réunis dans un seul fichier : **`src/_data/textes.yml`**, rangé dans l’ordre des écrans du site (menu, ouverture, univers, poème, clips, groupe, bio, line-up, influences, scène, écouter, contact, pied de page, descriptions des photos, kit presse…). Le mode d’emploi est en tête du fichier.
+
+Pour le modifier directement sur GitHub : ouvrir le fichier, cliquer sur le crayon ✎, changer le texte à droite des « : », puis **Commit changes**. Le site et le kit presse se mettent à jour en une à deux minutes. Les espaces insécables avant « ? ! : ; » se placent toutes seules.
 
 | Quoi | Où |
 |------|----|
-| Contacts, line-up, liens d’écoute, clips (titre, identifiant YouTube, paroles), QR code du kit, crédit photo | `src/_data/site.json` |
-| Textes de la page d’accueil | `src/index.njk` |
+| Tous les textes, contacts, line-up, liens d’écoute, clips (titre, paroles, identifiant YouTube) | `src/_data/textes.yml` |
+| Dates de concerts et lieux « Déjà joué » | Pages CMS (voir 2.) |
+| Adresse du site, QR code du kit | `src/_data/site.json` |
 | Mise en page du kit presse | `src/kit.njk` et `src/assets/css/kit.css` |
 | Couleurs, polices, mise en page du site | `src/assets/css/site.css` (variables en haut du fichier) |
 | Photos | `src/assets/img/` (deux tailles par photo : petite et grande) |
-| Mentions légales | `src/mentions-legales.njk` |
 
-Le numéro de téléphone du contact groupe figure sur le site et dans le kit presse. Pour le retirer du site (il restera dans le kit), passer `"telephone_sur_le_site"` à `false` dans `src/_data/site.json`.
+Le numéro de téléphone du contact groupe figure sur le site et dans le kit presse. Pour le retirer du site (il restera dans le kit), passer `afficher_telephone_sur_le_site` à `false` dans `src/_data/textes.yml`.
 
 ## 4. Référencement (Google, Bing, assistants IA)
 
 Déjà en place dans le site :
 - `robots.txt` ouvert à tous les robots (moteurs de recherche et robots des assistants IA) et `sitemap.xml` ;
 - données structurées (schema.org `MusicGroup` : membres, label, ville, profils, concerts à venir) ;
-- `/llms.txt` : fiche texte du groupe destinée aux IA, générée à partir de `src/_data/site.json` ;
+- `/llms.txt` : fiche texte du groupe destinée aux IA, générée à partir de `src/_data/textes.yml` ;
 - **IndexNow** : à chaque modification, Bing et les moteurs partenaires sont prévenus automatiquement (dernière étape du workflow). Le fichier `src/<clé>.txt` sert de preuve de propriété : ne pas le supprimer.
 
 À faire une fois, à la main :

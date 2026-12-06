@@ -6,24 +6,24 @@ eleventyExcludeFromCollections: true
 {%- set passes = concerts | dejaJoue(lieux) -%}
 # ZETKI
 
-> ZETKI est un quatuor rock de Nantes (France), né à l’automne 2019. {{ site.accroche_carte | safe }}
+> {{ textes.fiche_ia.presentation | safe }} {{ textes.kit.accroche | safe }}
 
-- Line-up : {% for m in site.lineup %}{{ m.nom }} ({{ m.role | lower }}){% if not loop.last %}, {% endif %}{% endfor %}
-- Influences : rock FM des années 90, rock indépendant et alternatif, pop rock anglaise ; dans l’esprit de Feu! Chatterton, Bashung, Thiéfaine
-- Premier EP en 2021, enregistré au studio Batiskaf (aussi disponible sur YouTube) ; premiers concerts dès 2021 ; 16 titres en 2024
-- Label : [{{ site.label.nom }}]({{ site.label.url }})
-- Photos : {{ site.credit_photo }}
+- Line-up : {% for m in textes.lineup.membres %}{{ m.nom }} ({{ m.role | lower }}){% if not loop.last %}, {% endif %}{% endfor %}
+- Influences : {{ textes.fiche_ia.influences | safe }}
+- {{ textes.fiche_ia.parcours | safe }}
+- Label : [{{ textes.contact.label.nom | safe }}]({{ textes.contact.label.site }})
+- Photos : {{ textes.pied.photographe | safe }}
 
 ## Liens officiels
 
 - [Site officiel]({{ site.url }}/)
 - [Kit presse (PDF)]({{ site.url }}/kit-presse-zetki.pdf)
-{% for p in site.plateformes %}- [{{ p.nom }}]({{ p.url }})
+{% for p in textes.ecouter.plateformes %}- [{{ p.nom }}]({{ p.url }})
 {% endfor %}{% for u in site.autres_profils %}- [Liens du groupe]({{ u }})
 {% endfor %}
 ## Clips
 
-{% for c in site.clips %}- [{{ c.titre | safe }}](https://www.youtube.com/watch?v={{ c.youtube }})
+{% for c in textes.chansons.clips %}- [{{ c.titre | safe }}](https://www.youtube.com/watch?v={{ c.youtube }})
 {% endfor %}
 ## Concerts
 
@@ -33,5 +33,5 @@ eleventyExcludeFromCollections: true
 
 ## Contact
 
-- {{ site.contact.libelle }} : {{ site.contact.nom }}, {{ site.contact.email }}
-- Label : {{ site.label.nom }}, {{ site.label.email }}, {{ site.label.url }}
+- {{ textes.contact.groupe.libelle | safe }} : {{ textes.contact.groupe.nom | safe }}, {{ textes.contact.groupe.email }}
+- Label : {{ textes.contact.label.nom | safe }}, {{ textes.contact.label.email }}, {{ textes.contact.label.site }}
