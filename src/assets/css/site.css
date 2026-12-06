@@ -37,6 +37,7 @@
   --section: clamp(5rem, 9vw, 8.125rem);
   --entete-h: 4.625rem;   /* hauteur de l’en-tête compact */
   --bandeau-h: 4.625rem;  /* hauteur du bandeau défilant */
+  --pied-h: 7.5rem;    /* hauteur du pied de page (mesurée en direct par site.js) */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -439,6 +440,8 @@ html { scroll-snap-type: y proximity; }
 
 /* ---------- Écran 12 : contact ---------- */
 .contact { background: var(--olive); color: var(--noir); }
+/* Dernier écran : la séquence Contact et le pied de page tiennent ensemble dans l'écran */
+.contact { min-height: calc(100vh - var(--pied-h)); min-height: calc(100svh - var(--pied-h)); padding-bottom: 2.5rem; }
 .contact a { color: var(--noir); font-weight: 500; }
 .contact a:hover { color: var(--noir); text-decoration-thickness: 2px; }
 .contact a:focus-visible { outline-color: var(--noir); }
@@ -462,6 +465,21 @@ html { scroll-snap-type: y proximity; }
 .pied__marque { display: flex; align-items: center; gap: 1rem; }
 .pied__marque img { height: 2.25rem; width: auto; }
 .pied__label { height: 2.75rem; width: auto; }
+/* place libre à droite pour le bouton « haut de page » */
+.pied { padding-right: calc(clamp(1rem, 3vw, 2rem) + 4.5rem); }
+@media (max-width: 600px) {
+  .pied { padding: 1.25rem var(--marge); gap: 0.75rem 1.25rem; letter-spacing: 0.14em; }
+  .pied > span:last-child { flex-basis: 100%; padding-right: 4.5rem; } /* crédits : place pour le bouton « haut de page » */
+  .contact { padding-bottom: 1.5rem; }
+  .pied__marque img { height: 1.75rem; }
+  .pied__label { height: 2.25rem; }
+  /* Contact plus compact sur téléphone pour laisser la place au pied de page */
+  .contact__grille { gap: 1.5rem; }
+  .contact__titre { font-size: 3rem; }
+  .contact__cartes { gap: 1.25rem; }
+  .contact__carte { gap: 0.25rem; font-size: 1rem; }
+  .contact__nom { font-size: 1.5rem; }
+}
 
 /* ---------- Page simple (mentions légales) ---------- */
 .page-simple { max-width: 47.5rem; margin: 0 auto; padding: 10rem var(--marge) 6.25rem; }
