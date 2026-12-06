@@ -58,7 +58,7 @@ Site du groupe rock nantais ZETKI : une page d’accueil (univers, clips, groupe
 
 Le numéro de téléphone figure dans le kit presse mais pas sur le site. Pour l’afficher aussi sur le site, passer `"telephone_sur_le_site"` à `true` dans `src/_data/site.json`.
 
-## 5. Référencement (Google, Bing, assistants IA)
+## 4. Référencement (Google, Bing, assistants IA)
 
 Déjà en place dans le site :
 - `robots.txt` ouvert à tous les robots (moteurs de recherche et robots des assistants IA) et `sitemap.xml` ;
@@ -71,7 +71,7 @@ Déjà en place dans le site :
 2. **Bing Webmaster Tools** (bing.com/webmasters) : se connecter et importer le site depuis Google Search Console, ou ajouter `zetki.fr` et le sitemap.
 3. Mettre le lien `https://zetki.fr` partout où ZETKI existe déjà : Linktree, chaîne et descriptions YouTube, profils Spotify / Deezer / SoundCloud, réseaux sociaux, page artiste chez Fleuve Production, pages des salles et festivals.
 
-## 6. Travailler en local (facultatif)
+## 5. Travailler en local (facultatif)
 
 ```bash
 npm install
@@ -83,7 +83,7 @@ python -m playwright install chromium
 npm run build && npm run kit   # → _site/kit-presse-zetki.pdf
 ```
 
-## 7. Reste à compléter
+## 6. Reste à compléter
 
 - `src/mentions-legales.njk` : nom du responsable de la publication.
 
