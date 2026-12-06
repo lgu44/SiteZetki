@@ -85,7 +85,7 @@ npm run build && npm run kit   # → _site/kit-presse-zetki.pdf
 
 ## 6. Reste à compléter
 
-- `src/mentions-legales.njk` : nom du responsable de la publication.
+Rien pour l’instant : textes, crédits et mentions légales sont à jour.
 
 ## Licences
 
