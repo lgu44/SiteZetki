@@ -72,7 +72,6 @@ npm run build && npm run kit   # → _site/kit-presse-zetki.pdf
 
 ## 5. Reste à compléter
 
-- `src/_data/site.json` : `credit_photo` (nom du photographe).
 - `src/mentions-legales.njk` : nom du responsable de la publication.
 
 ## Licences
