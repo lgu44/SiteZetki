@@ -18,16 +18,40 @@
     "email": "production@festivalfleuve.org"
   },
   "lineup": [
-    { "nom": "Xavier", "role": "Chant" },
-    { "nom": "Cyrille", "role": "Guitare" },
-    { "nom": "Laurent", "role": "Basse" },
-    { "nom": "Philippe", "role": "Batterie" }
+    {
+      "nom": "Xavier",
+      "role": "Chant"
+    },
+    {
+      "nom": "Cyrille",
+      "role": "Guitare"
+    },
+    {
+      "nom": "Laurent",
+      "role": "Basse"
+    },
+    {
+      "nom": "Philippe",
+      "role": "Batterie"
+    }
   ],
   "plateformes": [
-    { "nom": "Spotify", "url": "https://open.spotify.com/intl-fr/artist/0188A9fGxJTEk46q4rWd0b" },
-    { "nom": "Deezer", "url": "https://www.deezer.com/fr/album/280044522" },
-    { "nom": "SoundCloud", "url": "https://on.soundcloud.com/u2HLZ" },
-    { "nom": "YouTube", "url": "https://www.youtube.com/watch?v=9ZD2NFwBi4I" }
+    {
+      "nom": "Spotify",
+      "url": "https://open.spotify.com/intl-fr/artist/0188A9fGxJTEk46q4rWd0b"
+    },
+    {
+      "nom": "Deezer",
+      "url": "https://www.deezer.com/fr/album/280044522"
+    },
+    {
+      "nom": "SoundCloud",
+      "url": "https://on.soundcloud.com/u2HLZ"
+    },
+    {
+      "nom": "YouTube",
+      "url": "https://www.youtube.com/watch?v=9ZD2NFwBi4I"
+    }
   ],
   "clips": [
     {
@@ -43,5 +67,9 @@
       "paroles": "« Elle poste un snap pour courtiser sa claque, pour les like de ses followers comme on envoie des fleurs… elle se donne en surface, juste laisser sa trace, pour tisser sa toile sans lever le voile… Loliflash babydol digitale, sur le réseau s’étale, elle se selfie, elle se suffit à elle-même, elle sème, elle s’aime… »"
     }
   ],
-  "credit_photo": "Didier Juton"
+  "credit_photo": "Didier Juton",
+  "indexnow": "c77ed39a176743b60ca446fbf156c1a9",
+  "autres_profils": [
+    "https://linktr.ee/zetki.groupe"
+  ]
 }

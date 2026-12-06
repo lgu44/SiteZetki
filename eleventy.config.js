@@ -22,6 +22,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
+  // Clé IndexNow (Bing et moteurs partenaires) : fichier public, voir README
+  eleventyConfig.addPassthroughCopy({ "src/c77ed39a176743b60ca446fbf156c1a9.txt": "c77ed39a176743b60ca446fbf156c1a9.txt" });
   eleventyConfig.addPassthroughCopy({ "src/assets/img/favicon-32.png": "favicon.png" });
 
   // Concerts à venir (aujourd'hui inclus), du plus proche au plus lointain.

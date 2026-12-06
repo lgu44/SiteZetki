@@ -58,3 +58,15 @@ jobs:
     steps:
       - id: deploiement
         uses: actions/deploy-pages@v4
+
+  signaler:
+    # Après chaque modification, prévient Bing et les moteurs IndexNow (Yandex, Naver, Seznam, Yep…)
+    needs: publier
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Signaler les pages mises à jour (IndexNow)
+        run: |
+          curl -sS -o /dev/null -w "IndexNow : réponse %{http_code}\n" -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d '{"host":"zetki.fr","key":"c77ed39a176743b60ca446fbf156c1a9","keyLocation":"https://zetki.fr/c77ed39a176743b60ca446fbf156c1a9.txt","urlList":["https://zetki.fr/","https://zetki.fr/kit-presse-zetki.pdf","https://zetki.fr/llms.txt"]}' || true
