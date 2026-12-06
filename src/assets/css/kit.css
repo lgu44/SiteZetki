@@ -33,8 +33,8 @@ img { display: block; }
 .pied-page b { color: var(--texte); font-weight: 500; }
 
 /* Page 1 — couverture */
-.couv__photo { position: relative; height: 178mm; overflow: hidden; }
-.couv__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 46%; }
+.couv__photo { position: relative; height: 210mm; overflow: hidden; }
+.couv__photo img { width: 100%; height: 100%; object-fit: contain; }
 .couv__photo::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(15,15,13,0.25) 0%, rgba(15,15,13,0) 35%, rgba(15,15,13,0.6) 75%, var(--noir) 100%); }
 .couv__kit { position: absolute; top: 12mm; left: 16mm; z-index: 2; color: var(--texte); }
@@ -59,16 +59,16 @@ img { display: block; }
   font-family: var(--serif); font-style: italic; font-size: 20pt; line-height: 1.25; text-align: center; }
 
 /* Page 3 — le groupe */
-.groupe__photo { height: 92mm; overflow: hidden; }
-.groupe__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.groupe { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; margin-top: 7mm; }
-.bio { display: flex; flex-direction: column; gap: 3.5mm; color: var(--texte-2); font-size: 10pt; }
+.groupe__photo { height: 140mm; overflow: hidden; }
+.groupe__photo img { width: 100%; height: 100%; object-fit: contain; }
+.groupe { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; margin-top: 4mm; }
+.bio { display: flex; flex-direction: column; gap: 2.5mm; color: var(--texte-2); font-size: 9.2pt; line-height: 1.5; }
 .bio p:first-child { color: var(--texte); }
 .lettrine { float: left; font-family: var(--serif); font-size: 40pt; line-height: 0.8; padding: 1.5mm 2mm 0 0; color: var(--olive); }
-.lineup li { display: flex; justify-content: space-between; align-items: baseline; padding: 3.6mm 0; border-top: 0.3mm solid var(--ligne); }
+.lineup li { display: flex; justify-content: space-between; align-items: baseline; padding: 2.6mm 0; border-top: 0.3mm solid var(--ligne); }
 .lineup li:last-child { border-bottom: 0.3mm solid var(--ligne); }
-.lineup__nom { font-weight: 200; font-size: 22pt; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; }
-.reperes { margin-top: 7mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+.lineup__nom { font-weight: 200; font-size: 18pt; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; }
+.reperes { margin-top: 5mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
 .reperes li { border-top: 0.3mm solid var(--ligne); padding-top: 3mm; font-size: 8.5pt; color: var(--texte-2); line-height: 1.4; }
 .reperes b { display: block; font-weight: 200; font-size: 18pt; color: var(--texte); margin-bottom: 1mm; letter-spacing: 0.04em; }
 
