@@ -1,0 +1,80 @@
+# Site de ZETKI — zetki.fr
+
+Site du groupe rock nantais ZETKI : une page d’accueil (univers, clips, groupe, scène, écoute, contact), une page de mentions légales et un **kit presse PDF** généré automatiquement.
+
+- Le site est construit avec [Eleventy](https://www.11ty.dev/) et publié gratuitement par **GitHub Pages**.
+- Les **dates de concert** se mettent à jour via un formulaire, avec **[Pages CMS](https://pagescms.org)**, sans toucher au code.
+- Chaque nuit, le site se reconstruit tout seul : un concert passé bascule automatiquement dans « Déjà joué ».
+- À chaque publication, le **kit presse** (`/kit-presse-zetki.pdf`) est réimprimé avec les dates à jour et le QR code d’écoute.
+- Aucun cookie, aucun traceur ; les polices sont hébergées sur le site ; les vidéos YouTube ne se chargent qu’au clic.
+
+---
+
+## 1. Mettre le site en ligne (une seule fois)
+
+> GitHub Pages est gratuit pour un dépôt **public**. Pour un dépôt **privé**, il faut un abonnement GitHub payant (Pro). Rien de confidentiel n’est stocké ici : le contenu du dépôt est celui du site public.
+
+1. **Activer GitHub Pages** : dans le dépôt, *Settings → Pages → Build and deployment → Source* : choisir **GitHub Actions**.
+2. **Publier** : tout envoi sur la branche `main` lance la publication (onglet *Actions*, workflow « Publier le site », 2 à 3 minutes).
+3. **Domaine personnalisé** : *Settings → Pages → Custom domain* : saisir `zetki.fr`, enregistrer.
+4. **DNS chez Scaleway** (console Scaleway → *Domains and DNS* → zone `zetki.fr` → enregistrements) :
+
+   | Type  | Nom  | Valeur               |
+   |-------|------|----------------------|
+   | A     | (vide / @) | 185.199.108.153 |
+   | A     | (vide / @) | 185.199.109.153 |
+   | A     | (vide / @) | 185.199.110.153 |
+   | A     | (vide / @) | 185.199.111.153 |
+   | AAAA  | (vide / @) | 2606:50c0:8000::153 |
+   | AAAA  | (vide / @) | 2606:50c0:8001::153 |
+   | AAAA  | (vide / @) | 2606:50c0:8002::153 |
+   | AAAA  | (vide / @) | 2606:50c0:8003::153 |
+   | CNAME | www  | lgu44.github.io.     |
+
+   Supprimer au préalable les éventuels enregistrements A/AAAA « par défaut » de Scaleway sur la racine.
+5. Quand GitHub l’indique (jusqu’à 24 h), cocher **Enforce HTTPS** dans *Settings → Pages*.
+
+## 2. Ajouter ou modifier une date de concert
+
+1. Aller sur **https://app.pagescms.org** et se connecter avec son compte GitHub. La première fois, installer l’application GitHub « Pages CMS » sur le compte `lgu44` et lui donner accès au dépôt `SiteZetki`.
+2. Ouvrir le dépôt, puis **Concerts** → *Ajouter*.
+3. Remplir : date, salle, ville ; facultatif : heure, lien de billetterie, précision.
+4. **Enregistrer**. Le site et le kit presse sont republiés en 2 à 3 minutes.
+
+- Un concert apparaît dans « En concert » jusqu’au jour J inclus, puis passe tout seul dans **Déjà joué** la nuit suivante.
+- **Déjà joué (lieux sans date)** sert aux anciens concerts dont on n’a pas la date.
+- Pour donner l’accès à un autre membre du groupe : l’inviter comme collaborateur du dépôt sur GitHub, ou l’inviter depuis Pages CMS.
+
+## 3. Modifier le reste du contenu
+
+| Quoi | Où |
+|------|----|
+| Contacts, line-up, liens d’écoute, clips (titre, identifiant YouTube, paroles), QR code du kit, crédit photo | `src/_data/site.json` |
+| Textes de la page d’accueil | `src/index.njk` |
+| Mise en page du kit presse | `src/kit.njk` et `src/assets/css/kit.css` |
+| Couleurs, polices, mise en page du site | `src/assets/css/site.css` (variables en haut du fichier) |
+| Photos | `src/assets/img/` (deux tailles par photo : petite et grande) |
+| Mentions légales | `src/mentions-legales.njk` |
+
+Le numéro de téléphone figure dans le kit presse mais pas sur le site. Pour l’afficher aussi sur le site, passer `"telephone_sur_le_site"` à `true` dans `src/_data/site.json`.
+
+## 4. Travailler en local (facultatif)
+
+```bash
+npm install
+npm start                      # aperçu sur http://localhost:8080
+
+# kit presse PDF
+pip install -r scripts/requirements.txt
+python -m playwright install chromium
+npm run build && npm run kit   # → _site/kit-presse-zetki.pdf
+```
+
+## 5. Reste à compléter
+
+- `src/_data/site.json` : `credit_photo` (nom du photographe).
+- `src/mentions-legales.njk` : nom du responsable de la publication.
+
+## Licences
+
+Polices Jost et Instrument Serif : SIL Open Font License (fichiers `OFL-*.txt` dans `src/assets/fonts/`). Textes, photos et logo : © ZETKI, tous droits réservés.

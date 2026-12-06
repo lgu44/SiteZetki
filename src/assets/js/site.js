@@ -1,0 +1,48 @@
+// ZETKI — petits comportements du site (aucun traceur, aucun cookie).
+
+// Menu mobile
+(function () {
+  const bouton = document.querySelector(".nav__bouton");
+  const nav = document.getElementById("nav");
+  if (!bouton || !nav) return;
+  const fermer = nav.querySelector(".nav__fermer");
+
+  function ouvrir() {
+    nav.classList.add("est-ouvert");
+    bouton.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    (fermer || nav.querySelector("a")).focus();
+  }
+  function refermer() {
+    nav.classList.remove("est-ouvert");
+    bouton.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    bouton.focus();
+  }
+  bouton.addEventListener("click", ouvrir);
+  if (fermer) fermer.addEventListener("click", refermer);
+  nav.addEventListener("click", (e) => {
+    if (e.target.closest("a") && nav.classList.contains("est-ouvert")) refermer();
+  });
+  nav.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("est-ouvert")) refermer();
+  });
+})();
+
+// Clips : la vidéo YouTube ne se charge qu'au clic (youtube-nocookie.com, pas de cookie avant).
+document.querySelectorAll("[data-youtube]").forEach((lien) => {
+  lien.addEventListener("click", (e) => {
+    e.preventDefault();
+    const id = lien.dataset.youtube;
+    const iframe = document.createElement("iframe");
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+    iframe.title = `Clip de ZETKI : ${lien.dataset.titre || ""}`;
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+    iframe.allowFullscreen = true;
+    const cadre = document.createElement("div");
+    cadre.className = "clip__media";
+    cadre.appendChild(iframe);
+    lien.replaceWith(cadre);
+    iframe.focus();
+  });
+});

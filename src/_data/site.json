@@ -1,0 +1,47 @@
+{
+  "nom": "ZETKI",
+  "url": "https://zetki.fr",
+  "domaine": "zetki.fr",
+  "description": "ZETKI, quatuor rock nantais : compositions originales en français, une guitare punchy et lyrique sur une rythmique groovy basse-batterie. Une poésie entre ombres et lumières.",
+  "accroche": "Des chansons rock emmenées par une guitare punchy et lyrique, sur une rythmique groovy basse-batterie.",
+  "accroche_carte": "Compositions rock originales en français, emmenées par une guitare punchy et lyrique sur une rythmique groovy basse-batterie. Ce quatuor nantais vous embarquera dans sa poésie entre ombres et lumières.",
+  "qr_ecouter": "https://vqr.vc/IrrKldZMA",
+  "contact": {
+    "libelle": "Contact groupe",
+    "nom": "Philippe",
+    "email": "proy.nantes@gmail.com",
+    "telephone": "06 79 57 21 30",
+    "telephone_sur_le_site": false
+  },
+  "label": {
+    "nom": "Fleuve Production",
+    "email": "production@festivalfleuve.org"
+  },
+  "lineup": [
+    { "nom": "Xavier", "role": "Chant" },
+    { "nom": "Cyrille", "role": "Guitare" },
+    { "nom": "Laurent", "role": "Basse" },
+    { "nom": "Philippe", "role": "Batterie" }
+  ],
+  "plateformes": [
+    { "nom": "Spotify", "url": "https://open.spotify.com/intl-fr/artist/0188A9fGxJTEk46q4rWd0b" },
+    { "nom": "Deezer", "url": "https://www.deezer.com/fr/album/280044522" },
+    { "nom": "SoundCloud", "url": "https://on.soundcloud.com/u2HLZ" },
+    { "nom": "YouTube", "url": "https://www.youtube.com/watch?v=9ZD2NFwBi4I" }
+  ],
+  "clips": [
+    {
+      "titre": "La fille de l’Oregon",
+      "youtube": "9ZD2NFwBi4I",
+      "vignette": "clip-oregon",
+      "paroles": "« Cette sorcière de Salem d’un seul mot vous enchaîne tel Ulysse et ses sirènes et emporte à l’Ouest d’Eden les cowboys de l’amour dérisoire pour un rodéo des grands soirs sur un rythme qui balance tous ceux qui tentent leur chance… »"
+    },
+    {
+      "titre": "Loliflash",
+      "youtube": "hdAhtIDrbAM",
+      "vignette": "clip-loliflash",
+      "paroles": "« Elle poste un snap pour courtiser sa claque, pour les like de ses followers comme on envoie des fleurs… elle se donne en surface, juste laisser sa trace, pour tisser sa toile sans lever le voile… Loliflash babydol digitale, sur le réseau s’étale, elle se selfie, elle se suffit à elle-même, elle sème, elle s’aime… »"
+    }
+  ],
+  "credit_photo": "[CRÉDIT PHOTOGRAPHE]"
+}

@@ -1,0 +1,146 @@
+---
+permalink: /kit/
+eleventyExcludeFromCollections: true
+---
+{% set prochains = concerts | aVenir %}
+{% set passes = concerts | dejaJoue(lieux) %}
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>ZETKI — Kit presse</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/css/kit.css">
+</head>
+<body>
+
+<!-- PAGE 1 — COUVERTURE -->
+<section class="page">
+  <div class="couv__photo">
+    <img src="/assets/img/hero-2000.jpg" alt="">
+    <p class="label couv__kit">Kit presse · {{ "" | annee }}</p>
+  </div>
+  <div class="couv__bas">
+    <img class="couv__logo" src="/assets/img/logo-zetki-clair.png" alt="ZETKI">
+    <div class="couv__texte">
+      <p class="label label--olive">Quatuor rock · Nantes</p>
+      <p class="couv__slogan">Entre ombres et lumières</p>
+      <p class="couv__accroche">{{ site.accroche_carte }}</p>
+    </div>
+  </div>
+  <div class="bandeau"><span>Prêt pour le combat</span><span>/</span><span>Et pour l’amour</span><span>/</span><span>Entre ciel, terre et mer</span></div>
+</section>
+
+<!-- PAGE 2 — L'UNIVERS -->
+<section class="page">
+  <div class="contenu">
+    <p class="label">01 — L’univers</p>
+    <div class="univers">
+      <p class="univers__intro">Ce quatuor nantais vous embarquera dans sa poésie entre ombres et lumières pour aller explorer votre humanité. Vous ressortirez plus vivant que jamais, prêt pour le combat et pour l’amour&nbsp;!</p>
+      <figure class="univers__photo"><img src="/assets/img/univers-1400.jpg" alt=""></figure>
+    </div>
+    <p class="univers__question">Mais qui êtes-vous&nbsp;?</p>
+    <ul class="poeme">
+      <li>Vous filez l’amour au long cours au fil du fleuve…</li>
+      <li>Ou vous sublimez le fracas de votre vie dans des amours débridés.</li>
+      <li>Vous ressentez la chaleur humaine au-delà des réseaux, de celle qui vous réchauffe, ou de celle qui vous brûle…</li>
+      <li>Et si le destin semble vous engloutir, il y a toujours une issue&nbsp;; celle de rejoindre l’horizon de vos rêves… ou de vos cauchemars, tel un coureur de grèves, entre ciel, terre et mer.</li>
+    </ul>
+    <p class="univers__signature">ZETKI&nbsp;?</p>
+    <blockquote class="citation">Si vous aimez Feu! Chatterton, Bashung, Thiéfaine… l’univers de ZETKI vous parlera.</blockquote>
+  </div>
+  <div class="pied-page"><span><b>ZETKI</b> · Kit presse</span><span>{{ site.domaine }}</span></div>
+</section>
+
+<!-- PAGE 3 — LE GROUPE -->
+<section class="page">
+  <div class="groupe__photo"><img src="/assets/img/groupe-2000.jpg" alt=""></div>
+  <div class="contenu">
+    <p class="label">02 — Le groupe</p>
+    <div class="groupe">
+      <div>
+        <p class="titre" style="margin: 4mm 0 6mm">Né à l’automne 2019, <em>pour mieux nous trouver.</em></p>
+        <div class="bio">
+          <p><span class="lettrine">Z</span>ETKI se forme autour d’une base chant, guitare, basse et batterie pour créer ses propres compositions. Nos influences vont du rock FM des années 90 au rock indépendant et alternatif des premières heures, en passant par la pop rock anglaise de ces vingt dernières années.</p>
+          <p>Le premier confinement donne au groupe l’occasion de développer sa créativité. Des textes en attente de musique et des musiques en attente de textes&nbsp;: nous avons surfé sur l’isolement pour composer d’une manière inédite, à distance. Cela aboutira à notre premier EP en 2021, au studio Batiskaf. En 2024, nos 16 titres sortent du bois avec les premiers concerts.</p>
+        </div>
+      </div>
+      <div>
+        <p class="label" style="margin: 5mm 0 3mm">Line-up</p>
+        <ul class="lineup">
+          {% for m in site.lineup %}<li><span class="lineup__nom">{{ m.nom }}</span><span class="label label--olive">{{ m.role }}</span></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <ul class="reperes">
+      <li><b>2019</b>Naissance du quatuor, à l’automne.</li>
+      <li><b>2020</b>Premier confinement&nbsp;: composition à distance.</li>
+      <li><b>2021</b>Premier EP, enregistré au studio Batiskaf.</li>
+      <li><b>2024</b>16 titres sortent du bois, premiers concerts.</li>
+    </ul>
+  </div>
+  <div class="pied-page"><span><b>ZETKI</b> · Kit presse</span><span>{{ site.domaine }}</span></div>
+</section>
+
+<!-- PAGE 4 — ÉCOUTER, VOIR, SCÈNE, CONTACT -->
+<section class="page">
+  <div class="contenu">
+    <p class="label">03 — Écouter</p>
+    <div class="ecouter">
+      <a class="qr" href="{{ site.qr_ecouter }}" aria-label="Écouter ZETKI">{% qrcode site.qr_ecouter %}</a>
+      <div>
+        <p class="ecouter__appel">Pour écouter, scannez le QR code</p>
+        <div class="plateformes">
+          {% for p in site.plateformes %}<a href="{{ p.url }}">{{ p.nom }}<span>↗</span></a>{% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="clips">
+      {% for clip in site.clips %}
+      <a class="clip" href="https://youtu.be/{{ clip.youtube }}">
+        <img src="/assets/img/{{ clip.vignette }}-900.jpg" alt="">
+        <p class="clip__titre">{{ clip.titre }}</p>
+        <p class="clip__lien">Clip officiel · youtu.be/{{ clip.youtube }}</p>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="scene">
+      <div>
+        <p class="label" style="margin-bottom: 3mm">Prochaines dates</p>
+        {% if prochains.length %}
+        <ul class="dates">
+          {% for c in prochains | batch(5) | first %}<li><time>{{ c.date | dateCourte }}</time>{{ c.salle }}{% if c.ville %} — {{ c.ville }}{% endif %}</li>{% endfor %}
+        </ul>
+        {% else %}
+        <ul class="dates"><li>Dates à venir sur {{ site.domaine }}</li></ul>
+        {% endif %}
+      </div>
+      <div>
+        <p class="label" style="margin-bottom: 3mm">Déjà joué</p>
+        <ul class="deja">
+          {% for l in passes | batch(6) | first %}<li>{{ l.salle }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact">
+    <div>
+      <p class="label">{{ site.contact.libelle }}</p>
+      <p class="contact__nom">{{ site.contact.nom }}</p>
+      <p>{{ site.contact.telephone }}</p>
+      <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+    </div>
+    <div class="contact__label">
+      <p class="label">Label</p>
+      <p class="contact__nom">{{ site.label.nom }}</p>
+      <a href="mailto:{{ site.label.email }}">{{ site.label.email }}</a>
+    </div>
+    <a class="contact__site" href="{{ site.url }}">{{ site.domaine }}</a>
+  </div>
+</section>
+
+</body>
+</html>

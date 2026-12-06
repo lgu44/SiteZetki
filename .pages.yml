@@ -1,0 +1,46 @@
+# Configuration de Pages CMS (https://pagescms.org) : formulaires pour mettre à jour le site sans toucher au code.
+# Chaque enregistrement crée un commit dans le dépôt ; le site se republie tout seul en 1 à 2 minutes.
+
+content:
+  - name: concerts
+    label: Concerts
+    type: file
+    path: src/_data/concerts.yml
+    list: true
+    fields:
+      - name: date
+        label: Date du concert
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: heure
+        label: Heure (facultatif, ex. 20h30)
+        type: string
+      - name: salle
+        label: Salle ou festival
+        type: string
+        required: true
+      - name: ville
+        label: Ville
+        type: string
+      - name: billetterie
+        label: Lien de billetterie (facultatif)
+        type: string
+      - name: info
+        label: Précision (facultatif, ex. « entrée libre », « avec … »)
+        type: string
+
+  - name: lieux
+    label: Déjà joué (lieux sans date)
+    type: file
+    path: src/_data/lieux.yml
+    list: true
+    fields:
+      - name: salle
+        label: Salle ou festival
+        type: string
+        required: true
+      - name: ville
+        label: Ville
+        type: string

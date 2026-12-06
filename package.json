@@ -1,0 +1,16 @@
+{
+  "name": "zetki-site",
+  "private": true,
+  "type": "module",
+  "description": "Site du groupe rock nantais ZETKI",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "kit": "python3 scripts/kit_pdf.py _site"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "js-yaml": "^5.5.0",
+    "qrcode": "^1.5.4"
+  }
+}
