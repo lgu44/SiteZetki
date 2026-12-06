@@ -39,11 +39,15 @@ permalink: /
 {% block contenu %}
 {% set prochains = concerts | aVenir %}
 {% set passes = concerts | dejaJoue(lieux) %}
-<section class="hero" aria-label="ZETKI">
+{% include "entete.njk" %}
+<main id="contenu">
+
+<!-- ÉCRAN 1 — OUVERTURE -->
+<section class="ecran hero" aria-label="ZETKI">
+  <img class="ecran__flou" src="/assets/img/hero-1000.jpg" alt="" aria-hidden="true" width="1000" height="1000">
   <img class="hero__photo" src="/assets/img/hero-2000.jpg" srcset="/assets/img/hero-1000.jpg 1000w, /assets/img/hero-2000.jpg 2000w" sizes="100vw" width="2000" height="2000" alt="Les quatre membres de ZETKI sous la coque d’un navire en cale sèche, une hélice à leur gauche" fetchpriority="high">
   <svg class="hero__grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grain)"></rect></svg>
-  {% include "entete.njk" %}
-  <div class="hero__contenu" id="contenu">
+  <div class="hero__contenu">
     <div class="hero__bloc">
       <h1><img class="hero__logo" src="/assets/img/logo-zetki-clair.png" alt="ZETKI" width="970" height="1097"></h1>
       <div class="hero__texte">
@@ -58,100 +62,100 @@ permalink: /
     </div>
     <p class="hero__coord" aria-hidden="true">47°13′N — 1°33′O · Quai n°01</p>
   </div>
-</section>
-
-<div class="bandeau" aria-hidden="true">
-  <div class="bandeau__piste">
-    {% for i in range(0, 2) %}<span>Entre ombres et lumières</span><span>/</span><span>Prêt pour le combat</span><span>/</span><span>Et pour l’amour</span><span>/</span><span>Entre ciel, terre et mer</span><span>/</span>{% endfor %}
-  </div>
-</div>
-
-<main>
-<!-- 01 L'UNIVERS -->
-<section id="univers" class="section">
-  <div class="wrap grille-2 univers">
-    <div class="univers__texte">
-      <p class="label">01 — L’univers</p>
-      <p class="univers__intro">Ce quatuor nantais vous embarquera dans sa poésie entre ombres et lumières pour aller explorer votre humanité. Vous ressortirez plus vivant que jamais, prêt pour le combat et pour l’amour&nbsp;!</p>
-      <h2 class="univers__question">Mais qui êtes-vous&nbsp;?</h2>
-      <ul class="poeme">
-        <li>Vous filez l’amour au long cours au fil du fleuve…</li>
-        <li>Ou vous sublimez le fracas de votre vie dans des amours débridés.</li>
-        <li>Vous ressentez la chaleur humaine au-delà des réseaux, de celle qui vous réchauffe, ou de celle qui vous brûle…</li>
-        <li>Et si le destin semble vous engloutir, il y a toujours une issue&nbsp;; celle de rejoindre l’horizon de vos rêves… ou de vos cauchemars, tel un coureur de grèves, entre ciel, terre et mer.</li>
-      </ul>
-      <p class="univers__signature">ZETKI&nbsp;?</p>
+  <div class="bandeau" aria-hidden="true">
+    <div class="bandeau__piste">
+      {% for i in range(0, 2) %}<span>Entre ombres et lumières</span><span>/</span><span>Prêt pour le combat</span><span>/</span><span>Et pour l’amour</span><span>/</span><span>Entre ciel, terre et mer</span><span>/</span>{% endfor %}
     </div>
-    <figure>
-      <img src="/assets/img/univers-1400.jpg" srcset="/assets/img/univers-800.jpg 800w, /assets/img/univers-1400.jpg 1400w" sizes="(min-width: 1000px) 600px, 100vw" width="1400" height="1400" loading="lazy" alt="Les ombres des quatre musiciens sur le sol d’un hangar, traversé par un câble qui serpente">
-      <figcaption class="legende">Photo&nbsp;: {{ site.credit_photo }}</figcaption>
-    </figure>
   </div>
 </section>
 
-<!-- 02 CHANSONS -->
-<section id="chansons" class="section section--bord">
-  <div class="wrap chansons">
-    <div class="entete-section">
-      <div>
-        <p class="label">02 — Chansons</p>
-        <h2 class="titre">Clips officiels</h2>
-      </div>
-      <a class="lien-caps" href="https://www.youtube.com/watch?v={{ site.clips[0].youtube }}">Toutes les vidéos sur YouTube →</a>
+<!-- ÉCRAN 2 — L'UNIVERS -->
+<section id="univers" class="ecran ecran--image ecran--image-droite">
+  <img class="ecran__flou" src="/assets/img/univers-800.jpg" alt="" aria-hidden="true" width="800" height="800" loading="lazy">
+  <img class="ecran__photo" src="/assets/img/univers-1400.jpg" srcset="/assets/img/univers-800.jpg 800w, /assets/img/univers-1400.jpg 1400w" sizes="100vw" width="1400" height="1400" loading="lazy" alt="Les ombres des quatre musiciens sur le sol d’un hangar, traversé par un câble qui serpente">
+  <div class="wrap ecran__contenu univers">
+    <p class="label">01 — L’univers</p>
+    <p class="univers__intro">Ce quatuor nantais vous embarquera dans sa poésie entre ombres et lumières pour aller explorer votre humanité. Vous ressortirez plus vivant que jamais, prêt pour le combat et pour l’amour&nbsp;!</p>
+  </div>
+</section>
+
+<!-- ÉCRAN 3 — MAIS QUI ÊTES-VOUS ? -->
+<section class="ecran">
+  <div class="wrap ecran__contenu poeme-bloc">
+    <h2 class="univers__question">Mais qui êtes-vous&nbsp;?</h2>
+    <ul class="poeme">
+      <li>Vous filez l’amour au long cours au fil du fleuve…</li>
+      <li>Ou vous sublimez le fracas de votre vie dans des amours débridés.</li>
+      <li>Vous ressentez la chaleur humaine au-delà des réseaux, de celle qui vous réchauffe, ou de celle qui vous brûle…</li>
+      <li>Et si le destin semble vous engloutir, il y a toujours une issue&nbsp;; celle de rejoindre l’horizon de vos rêves… ou de vos cauchemars, tel un coureur de grèves, entre ciel, terre et mer.</li>
+    </ul>
+    <p class="univers__signature">ZETKI&nbsp;?</p>
+  </div>
+</section>
+
+<!-- ÉCRANS 4 et 5 — CHANSONS (un écran par clip) -->
+{% for clip in site.clips %}
+<section {% if loop.first %}id="chansons" {% endif %}class="ecran">
+  <article class="wrap ecran__contenu grille-2 clip{% if loop.index is even %} clip--inverse{% endif %}">
+    <a class="clip__media" href="https://www.youtube.com/watch?v={{ clip.youtube }}" data-youtube="{{ clip.youtube }}" data-titre="{{ clip.titre }}" aria-label="Lire le clip {{ clip.titre }}">
+      <img src="/assets/img/{{ clip.vignette }}-1800.jpg" srcset="/assets/img/{{ clip.vignette }}-900.jpg 900w, /assets/img/{{ clip.vignette }}-1800.jpg 1800w" sizes="(orientation: landscape) 55vw, 100vw" width="1800" height="934" loading="lazy" alt="">
+      <span class="clip__lecture" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" fill="currentColor"/></svg></span>
+      <span class="clip__etiquette">Clip officiel</span>
+    </a>
+    <div class="clip__texte">
+      <p class="label label--olive">02 — Chansons · Titre n°{{ loop.index }}</p>
+      <h2 class="clip__titre">{{ clip.titre }}</h2>
+      <blockquote class="clip__paroles">{{ clip.paroles }}</blockquote>
+      <a class="lien-caps" href="https://www.youtube.com/watch?v={{ clip.youtube }}">Regarder sur YouTube →</a>
     </div>
-    {% for clip in site.clips %}
-    <article class="grille-2 clip{% if loop.index is even %} clip--inverse{% endif %}">
-      <a class="clip__media" href="https://www.youtube.com/watch?v={{ clip.youtube }}" data-youtube="{{ clip.youtube }}" data-titre="{{ clip.titre }}" aria-label="Lire le clip {{ clip.titre }}">
-        <img src="/assets/img/{{ clip.vignette }}-1800.jpg" srcset="/assets/img/{{ clip.vignette }}-900.jpg 900w, /assets/img/{{ clip.vignette }}-1800.jpg 1800w" sizes="(min-width: 1000px) 620px, 100vw" width="1800" height="934" loading="lazy" alt="">
-        <span class="clip__lecture" aria-hidden="true"><svg width="20" height="22" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" fill="currentColor"/></svg></span>
-        <span class="clip__etiquette">Clip officiel</span>
-      </a>
-      <div class="clip__texte">
-        <p class="label label--olive">Titre n°{{ loop.index }}</p>
-        <h3 class="clip__titre">{{ clip.titre }}</h3>
-        <blockquote class="clip__paroles">{{ clip.paroles }}</blockquote>
-        <a class="lien-caps" href="https://www.youtube.com/watch?v={{ clip.youtube }}">Regarder sur YouTube →</a>
-      </div>
-    </article>
-    {% endfor %}
-  </div>
+  </article>
 </section>
+{% endfor %}
 
-<!-- 03 LE GROUPE -->
-<section id="groupe" class="section--bord">
-  <figure class="groupe__photo">
-    <img src="/assets/img/groupe-2000.jpg" srcset="/assets/img/groupe-1000.jpg 1000w, /assets/img/groupe-2000.jpg 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" alt="Les quatre membres de ZETKI, souriants, serrés les uns contre les autres devant une enseigne de fête foraine">
+<!-- ÉCRAN 6 — LE GROUPE -->
+<section id="groupe" class="ecran ecran--image">
+  <img class="ecran__flou" src="/assets/img/groupe-1000.jpg" alt="" aria-hidden="true" width="1000" height="667" loading="lazy">
+  <img class="ecran__photo" src="/assets/img/groupe-2000.jpg" srcset="/assets/img/groupe-1000.jpg 1000w, /assets/img/groupe-2000.jpg 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" alt="Les quatre membres de ZETKI, souriants, serrés les uns contre les autres devant une enseigne de fête foraine">
+  <div class="wrap ecran__contenu">
     <p class="label">03 — Le groupe</p>
-  </figure>
-  <div class="wrap groupe">
-    <div class="grille-2">
-      <h2 class="titre">Né à l’automne 2019, <em>pour mieux nous trouver.</em></h2>
-      <div class="bio">
-        <p class="bio__premier"><span class="lettrine" aria-hidden="true">Z</span><span class="visuellement-cache">Z</span>ETKI se forme autour d’une base chant, guitare, basse et batterie pour créer ses propres compositions. Nos influences vont du rock FM des années 90 au rock indépendant et alternatif des premières heures, en passant par la pop rock anglaise de ces vingt dernières années.</p>
-        <p>Le premier confinement donne au groupe l’occasion de développer sa créativité. Des textes en attente de musique et des musiques en attente de textes&nbsp;: nous avons surfé sur l’isolement pour composer d’une manière inédite, à distance. Cela aboutira à notre premier EP en 2021, au studio Batiskaf, et à nos premiers concerts. En 2024, nos 16 titres sortent du bois.</p>
-      </div>
-    </div>
-    <div class="grille-2 lineup">
-      <figure>
-        <img src="/assets/img/lineup-1400.jpg" srcset="/assets/img/lineup-800.jpg 800w, /assets/img/lineup-1400.jpg 1400w" sizes="(min-width: 1000px) 600px, 100vw" width="1400" height="1120" loading="lazy" alt="Les quatre musiciens portant des masques de soudeur sous la coque d’un navire, chacun avec son portrait posé à ses pieds">
-        <figcaption>Sous les masques.</figcaption>
-      </figure>
-      <div class="lineup__liste">
-        <h3 class="label">Line-up</h3>
-        <ul class="lineup__ul">
-          {% for m in site.lineup %}
-          <li><span class="lineup__nom">{{ m.nom }}</span><span class="label label--olive">{{ m.role }}</span></li>
-          {% endfor %}
-        </ul>
-      </div>
-    </div>
-    <blockquote class="citation">Si vous aimez Feu! Chatterton, Bashung, Thiéfaine… l’univers de ZETKI vous parlera.</blockquote>
+    <h2 class="titre groupe__titre">Né à l’automne 2019, <em>pour mieux nous trouver.</em></h2>
   </div>
 </section>
 
-<!-- 04 SCÈNE -->
-<section id="scene" class="section scene">
-  <div class="wrap grille-2">
+<!-- ÉCRAN 7 — BIO -->
+<section class="ecran">
+  <div class="wrap ecran__contenu bio">
+    <p class="bio__premier"><span class="lettrine" aria-hidden="true">Z</span><span class="visuellement-cache">Z</span>ETKI se forme autour d’une base chant, guitare, basse et batterie pour créer ses propres compositions. Nos influences vont du rock FM des années 90 au rock indépendant et alternatif des premières heures, en passant par la pop rock anglaise de ces vingt dernières années.</p>
+    <p>Le premier confinement donne au groupe l’occasion de développer sa créativité. Des textes en attente de musique et des musiques en attente de textes&nbsp;: nous avons surfé sur l’isolement pour composer d’une manière inédite, à distance. Cela aboutira à notre premier EP en 2021, au studio Batiskaf, et à nos premiers concerts. En 2024, nos 16 titres sortent du bois.</p>
+  </div>
+</section>
+
+<!-- ÉCRAN 8 — LINE-UP -->
+<section class="ecran">
+  <div class="wrap ecran__contenu grille-2 lineup">
+    <figure>
+      <img src="/assets/img/lineup-1400.jpg" srcset="/assets/img/lineup-800.jpg 800w, /assets/img/lineup-1400.jpg 1400w" sizes="(orientation: landscape) 45vw, 100vw" width="1400" height="1120" loading="lazy" alt="Les quatre musiciens portant des masques de soudeur sous la coque d’un navire, chacun avec son portrait posé à ses pieds">
+      <figcaption>Sous les masques.</figcaption>
+    </figure>
+    <div class="lineup__liste">
+      <h3 class="label">Line-up</h3>
+      <ul class="lineup__ul">
+        {% for m in site.lineup %}
+        <li><span class="lineup__nom">{{ m.nom }}</span><span class="label label--olive">{{ m.role }}</span></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ÉCRAN 9 — INFLUENCES -->
+<section class="ecran">
+  <blockquote class="wrap ecran__contenu citation">Si vous aimez Feu! Chatterton, Bashung, Thiéfaine… l’univers de ZETKI vous parlera.</blockquote>
+</section>
+
+<!-- ÉCRAN 10 — SCÈNE -->
+<section id="scene" class="ecran scene">
+  <div class="wrap ecran__contenu grille-2">
     <div class="scene__colonne">
       <p class="label">04 — Scène</p>
       <h2 class="titre">En concert</h2>
@@ -161,7 +165,7 @@ permalink: /
         <li>
           <time class="dates__jour" datetime="{{ c.date }}">{{ c.date | dateCourte }}{% if c.heure %} · {{ c.heure }}{% endif %}</time>
           <span class="dates__lieu">
-            <span class="dates__salle">{{ c.salle }}{% if c.ville %} — {{ c.ville }}{% endif %}</span>
+            <span class="dates__salle">{% if c.lien %}<a href="{{ c.lien }}">{{ c.salle }}</a>{% else %}{{ c.salle }}{% endif %}{% if c.ville %} — {{ c.ville }}{% endif %}</span>
             {% if c.info %}<span class="dates__info">{{ c.info }}</span>{% endif %}
           </span>
           {% if c.billetterie %}<a class="lien-caps" href="{{ c.billetterie }}">Billets →</a>{% endif %}
@@ -183,16 +187,12 @@ permalink: /
   </div>
 </section>
 
-<img class="bande" src="/assets/img/bande-2400.jpg" srcset="/assets/img/bande-1200.jpg 1200w, /assets/img/bande-2400.jpg 2400w" sizes="100vw" width="2400" height="809" loading="lazy" alt="Au sol, les portraits des quatre musiciens posés devant leurs pieds et leurs instruments">
-
-<!-- 05 ÉCOUTER -->
-<section id="ecouter" class="section section--bord">
-  <div class="wrap ecouter">
-    <div class="entete-section">
-      <div>
-        <p class="label">05 — Écouter</p>
-        <h2 class="titre">Écouter</h2>
-      </div>
+<!-- ÉCRAN 11 — ÉCOUTER -->
+<section id="ecouter" class="ecran ecouter-ecran">
+  <div class="wrap ecran__contenu ecouter">
+    <div>
+      <p class="label">05 — Écouter</p>
+      <h2 class="titre">Écouter</h2>
     </div>
     <div class="tuiles">
       {% for p in site.plateformes %}
@@ -200,11 +200,12 @@ permalink: /
       {% endfor %}
     </div>
   </div>
+  <img class="bande" src="/assets/img/bande-2400.jpg" srcset="/assets/img/bande-1200.jpg 1200w, /assets/img/bande-2400.jpg 2400w" sizes="100vw" width="2400" height="809" loading="lazy" alt="Au sol, les portraits des quatre musiciens posés devant leurs pieds et leurs instruments">
 </section>
 
-<!-- 06 CONTACT -->
-<section id="contact" class="section contact">
-  <div class="wrap grille-2 contact__grille">
+<!-- ÉCRAN 12 — CONTACT -->
+<section id="contact" class="ecran contact">
+  <div class="wrap ecran__contenu grille-2 contact__grille">
     <div class="scene__colonne">
       <p class="label">06 — Contact &amp; booking</p>
       <h2 class="contact__titre">Écrivez-nous.</h2>
