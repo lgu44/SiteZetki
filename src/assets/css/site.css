@@ -96,20 +96,39 @@ ul, ol { list-style: none; padding: 0; }
 .btn--noir:hover { color: var(--olive); }
 
 /* ---------- En-tête ---------- */
+/* En-tête fixe : transparent sur la photo d'ouverture, sur fond sombre dès qu'on fait défiler */
 .entete {
-  position: absolute; inset: 0 0 auto 0; z-index: 10;
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
   padding: 28px var(--marge);
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s, padding 0.3s, border-color 0.3s;
 }
+.entete.est-compact { background: rgba(15, 15, 13, 0.94); padding-block: 14px; border-bottom-color: var(--ligne); }
 .marque { display: flex; align-items: center; gap: 16px; text-decoration: none; }
-.marque img { height: 52px; width: auto; }
+.marque img { height: 52px; width: auto; transition: height 0.3s; }
+.entete.est-compact .marque img { height: 40px; }
+[id] { scroll-margin-top: 84px; }
+
+/* Bouton « haut de page » */
+.haut {
+  position: fixed; right: clamp(16px, 3vw, 32px); bottom: clamp(16px, 3vw, 32px); z-index: 15;
+  width: 52px; height: 52px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--olive); color: var(--noir); text-decoration: none;
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity 0.3s, visibility 0.3s, transform 0.3s, background 0.2s;
+}
+.haut.est-visible { opacity: 1; visibility: visible; transform: none; }
+.haut:hover { background: var(--texte); color: var(--noir); }
+.haut:focus-visible { outline-color: var(--texte); }
 .marque span { font-weight: 300; font-size: 24px; letter-spacing: 0.42em; }
 .nav { display: flex; align-items: center; gap: 8px 30px; font-weight: 500; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
 .nav a { text-decoration: none; transition: color 0.2s; }
 .nav .nav__ecouter { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1px solid var(--texte); }
 .nav__bouton { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .marque span { display: none; }
   .nav__bouton {
     display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 16px;
@@ -128,7 +147,7 @@ ul, ol { list-style: none; padding: 0; }
     font: 500 13px/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
   }
 }
-@media (min-width: 901px) { .nav__fermer { display: none; } }
+@media (min-width: 1101px) { .nav__fermer { display: none; } }
 
 /* ---------- Ouverture ---------- */
 .hero {
@@ -319,4 +338,3 @@ ul, ol { list-style: none; padding: 0; }
 .page-simple h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 5vw, 70px); line-height: 1; margin-bottom: 40px; }
 .page-simple h2 { font-weight: 500; font-size: 13px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--olive); margin: 40px 0 12px; }
 .page-simple p { color: var(--texte-2); margin-bottom: 12px; }
-.page-simple .entete { position: absolute; }
