@@ -22,7 +22,9 @@ description: "Mentions légales du site du groupe ZETKI."
   <p>{{ textes.mentions.donnees_videos | typo }}</p>
 
   <h2>Crédits</h2>
-  <p>{{ (textes.pied.credit + " : " + textes.pied.photographe) | typo }}. {{ textes.mentions.credits | typo }}<br>
+  <p>{% for c in textes.credits %}{{ (c.role + " : " + c.nom) | typo }}<br>
+  {% endfor %}{% for e in textes.lineup.enregistrements %}{{ (e.role + " : " + e.nom) | typo }}<br>
+  {% endfor %}{{ textes.mentions.droits | typo }}<br>
   {{ textes.mentions.polices | typo }}</p>
 
   <p style="margin-top: 48px"><a class="lien-caps" href="/">← Retour à l’accueil</a></p>

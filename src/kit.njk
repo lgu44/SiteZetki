@@ -47,7 +47,7 @@ eleventyExcludeFromCollections: true
     <p class="univers__signature">{{ textes.poeme.signature | typo }}</p>
     <blockquote class="citation">{{ textes.influences.citation | typo }}</blockquote>
   </div>
-  <div class="pied-page"><span><b>ZETKI</b> · {{ textes.kit.titre | typo }}</span><span>{{ (textes.pied.credit + " : " + textes.pied.photographe) | typo }}</span><span>{{ site.domaine }}</span></div>
+  <div class="pied-page"><span><b>ZETKI</b> · {{ textes.kit.titre | typo }}</span><span>{% for c in textes.credits %}{{ (c.role + " : " + c.nom) | typo }}{% if not loop.last %} · {% endif %}{% endfor %}</span><span>{{ site.domaine }}</span></div>
 </section>
 
 <!-- PAGE 3 — LE GROUPE -->
@@ -68,6 +68,7 @@ eleventyExcludeFromCollections: true
         <ul class="lineup">
           {% for m in textes.lineup.membres %}<li><span class="lineup__nom">{{ m.nom | typo }}</span><span class="label label--olive">{{ m.role | typo }}</span></li>{% endfor %}
         </ul>
+        {% for e in textes.lineup.enregistrements %}<p class="lineup__note">{{ e.nom | typo }} — {{ e.role | lower | typo }}</p>{% endfor %}
       </div>
     </div>
     <ul class="reperes">
@@ -75,7 +76,7 @@ eleventyExcludeFromCollections: true
       {% endfor %}
     </ul>
   </div>
-  <div class="pied-page"><span><b>ZETKI</b> · {{ textes.kit.titre | typo }}</span><span>{{ (textes.pied.credit + " : " + textes.pied.photographe) | typo }}</span><span>{{ site.domaine }}</span></div>
+  <div class="pied-page"><span><b>ZETKI</b> · {{ textes.kit.titre | typo }}</span><span>{% for c in textes.credits %}{{ (c.role + " : " + c.nom) | typo }}{% if not loop.last %} · {% endif %}{% endfor %}</span><span>{{ site.domaine }}</span></div>
 </section>
 
 <!-- PAGE 4 — ÉCOUTER, VOIR, SCÈNE, CONTACT -->
