@@ -148,8 +148,8 @@ lineup:
       role: "Basse"
     - nom: "Philippe"
       role: "Batterie"
-  # Musiciens présents sur les enregistrements, affichés sous le line-up
-  # (site et kit presse). Pour n'en afficher aucun : enregistrements: []
+  # Musiciens présents sur les enregistrements : crédités dans le pied de page
+  # du site et dans les mentions légales. Pour n'en afficher aucun : enregistrements: []
   enregistrements:
     - nom: "Thierry Plet"
       role: "Guitare sur les enregistrements"

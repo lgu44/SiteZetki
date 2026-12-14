@@ -67,7 +67,6 @@ img { display: block; }
 .lettrine { float: left; font-family: var(--serif); font-size: 40pt; line-height: 0.8; padding: 1.5mm 2mm 0 0; color: var(--olive); }
 .lineup li { display: flex; justify-content: space-between; align-items: baseline; padding: 2.6mm 0; border-top: 0.3mm solid var(--ligne); }
 .lineup li:last-child { border-bottom: 0.3mm solid var(--ligne); }
-.lineup__note { margin-top: 2.4mm; font-family: var(--serif); font-style: italic; font-size: 10pt; color: var(--texte-2); }
 .lineup__nom { font-weight: 200; font-size: 18pt; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; }
 .reperes { margin-top: 5mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
 .reperes li { border-top: 0.3mm solid var(--ligne); padding-top: 3mm; font-size: 8.5pt; color: var(--texte-2); line-height: 1.4; }

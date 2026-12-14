@@ -68,7 +68,6 @@ eleventyExcludeFromCollections: true
         <ul class="lineup">
           {% for m in textes.lineup.membres %}<li><span class="lineup__nom">{{ m.nom | typo }}</span><span class="label label--olive">{{ m.role | typo }}</span></li>{% endfor %}
         </ul>
-        {% for e in textes.lineup.enregistrements %}<p class="lineup__note">{{ e.nom | typo }} — {{ e.role | lower | typo }}</p>{% endfor %}
       </div>
     </div>
     <ul class="reperes">

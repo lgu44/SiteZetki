@@ -12,8 +12,7 @@ eleventyExcludeFromCollections: true
 - Influences : {{ textes.fiche_ia.influences | safe }}
 - {{ textes.fiche_ia.parcours | safe }}
 - Label : [{{ textes.contact.label.nom | safe }}]({{ textes.contact.label.site }})
-{% for e in textes.lineup.enregistrements %}- {{ e.role | safe }} : {{ e.nom | safe }}
-{% endfor %}{% for c in textes.credits %}- {{ c.role | safe }} : {{ c.nom | safe }}
+{% for c in textes.credits %}- {{ c.role | safe }} : {{ c.nom | safe }}
 {% endfor %}
 
 ## Liens officiels

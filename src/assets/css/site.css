@@ -386,10 +386,8 @@ html { scroll-snap-type: y proximity; }
 .lineup__liste li:last-child { border-bottom: 1px solid var(--ligne); }
 .lineup__nom { font-weight: 200; font-size: clamp(2.25rem, 4.6vw, 4.25rem); line-height: 1; letter-spacing: 0.06em; text-transform: uppercase; }
 .lineup__ul { display: flex; flex-direction: column; }
-.lineup__note { font-family: var(--serif); font-style: italic; font-size: clamp(1.125rem, 1.6vw, 1.5rem); color: var(--texte-2); }
-.lineup__note span { color: var(--discret); }
 @media (orientation: portrait) {
-  .lineup img { width: min(100%, 30svh * 1.25); }
+  .lineup img { width: min(100%, 34svh * 1.25); }
   .lineup__liste { gap: 0.75rem; }
   .lineup figcaption { margin-top: 0.5rem; }
   .lineup { gap: 1.5rem; }
@@ -470,7 +468,7 @@ html { scroll-snap-type: y proximity; }
 /* place libre à droite pour le bouton « haut de page » */
 .pied { padding-right: calc(clamp(1rem, 3vw, 2rem) + 4.5rem); }
 @media (max-width: 600px) {
-  .pied { padding: 1.25rem var(--marge); gap: 0.75rem 1.25rem; letter-spacing: 0.14em; }
+  .pied { padding: 1rem var(--marge); gap: 0.625rem 1.25rem; font-size: 0.6875rem; letter-spacing: 0.1em; line-height: 1.55; }
   .pied > span:last-child { flex-basis: 100%; padding-right: 4.5rem; } /* crédits : place pour le bouton « haut de page » */
   .contact { padding-bottom: 1.5rem; }
   .pied__marque img { height: 1.75rem; }
