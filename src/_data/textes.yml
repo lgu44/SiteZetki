@@ -148,6 +148,11 @@ lineup:
       role: "Basse"
     - nom: "Philippe"
       role: "Batterie"
+  # Musiciens présents sur les enregistrements : crédités dans le pied de page
+  # du site et dans les mentions légales. Pour n'en afficher aucun : enregistrements: []
+  enregistrements:
+    - nom: "Thierry Plet"
+      role: "Guitare sur les enregistrements"
 
 
 # ── Écran 9 : les influences ────────────────────────────────────────────────
@@ -202,9 +207,15 @@ contact:
 # ── Pied de page et crédits ─────────────────────────────────────────────────
 pied:
   signature: "ZETKI — Nantes"        # précédé automatiquement de « © année »
-  photographe: "Didier Juton"
-  credit: "Photos"
   mentions: "Mentions légales"
+
+# ── Crédits (pied de page, kit presse, mentions légales) ───────────────────
+# On peut ajouter une ligne : - role: "…" puis nom: "…"
+credits:
+  - role: "Photos"
+    nom: "Didier Juton"
+  - role: "Logo"
+    nom: "Laurence Grosseau"
 
 
 # ── Descriptions des photos (lues par Google et les lecteurs d’écran) ───────
@@ -268,5 +279,5 @@ mentions:
     youtube-nocookie.com ; YouTube applique alors sa propre politique de
     confidentialité. Les liens vers Spotify, Deezer, SoundCloud et YouTube
     mènent à des sites tiers.
-  credits: "Textes et logo : ZETKI, tous droits réservés."
+  droits: "Textes : ZETKI, tous droits réservés."
   polices: "Polices Jost et Instrument Serif sous licence SIL Open Font License."

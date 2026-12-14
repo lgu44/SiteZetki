@@ -4,5 +4,5 @@
     <span>© {{ "" | annee }} {{ textes.pied.signature | typo }}</span>
   </div>
   <a href="{{ textes.contact.label.site }}" aria-label="{{ textes.contact.label.nom }}, le label de ZETKI (site du festival Fleuve)"><img class="pied__label" src="/assets/img/fleuve-production.png" alt="" width="259" height="123"></a>
-  <span>{{ (textes.pied.credit + " : " + textes.pied.photographe) | typo }} · <a href="/mentions-legales/">{{ textes.pied.mentions | typo }}</a></span>
+  <span>{% for c in textes.credits %}{{ (c.role + " : " + c.nom) | typo }} · {% endfor %}{% for e in textes.lineup.enregistrements %}{{ (e.role + " : " + e.nom) | typo }} · {% endfor %}<a href="/mentions-legales/">{{ textes.pied.mentions | typo }}</a></span>
 </footer>
